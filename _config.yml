@@ -1,7 +1,7 @@
 # ─────────────────────────────────────────────────────────────
 #  Site settings — edit these first
 # ─────────────────────────────────────────────────────────────
-title: Muhammad Maikudi Isah
+title: Muhammad Maikudi ISAH
 subtitle: Computational Materials Scientist   # shown in grey under the name in the header
 tagline: Computational materials scientist — muon-spin spectroscopy, DFT and quantum materials.
 description: >-
@@ -15,8 +15,8 @@ url: "https://iammisah.github.io"
 baseurl: ""
 
 author:
-  name: Muhammad Maikudi Isah
-  short: M. M. Isah        # bolded automatically in author lists on the Papers page
+  name: Muhammad Maikudi ISAH
+  short: M. M. ISAH        # bolded automatically in author lists on the Papers page
 
 # Optional square portrait shown on the About page. Leave empty for none.
 portrait: /assets/img/portrait.jpg
@@ -25,14 +25,23 @@ portrait: /assets/img/portrait.jpg
 links:
   - title: Google Scholar
     url: "https://scholar.google.com/citations?user=5yncuH8AAAAJ"
+  - title: arXiv
+    url: "https://arxiv.org/search/?searchtype=author&query=Isah%2C+M+M"
   - title: ORCID
     url: "https://orcid.org/0000-0002-6615-2977"
+  - title: Scopus
+    url: "https://www.scopus.com/authid/detail.uri?authorId=57220549665"
   - title: LinkedIn
     url: "https://www.linkedin.com/in/iammisah"
   - title: GitHub
     url: "https://github.com/iammisah"
-  - title: Email
+  - title: GitHub (codes)
+    url: "https://github.com/jazmaryphy"
+  - title: Email (unipr)
+    url: "mailto:yourname@unipr.it"
+  - title: Email (gmail)
     url: "mailto:muhammadmaikudi.isah@gmail.com"
+
 
 # ─────────────────────────────────────────────────────────────
 #  Build settings — normally no need to touch

@@ -6,7 +6,28 @@ permalink: /cv/
 <header class="page-head">
   <h1>Curriculum vitae</h1>
   {%- if site.data.cv.pdf and site.data.cv.pdf != "" %}
-  <a class="chip chip-dl" href="{{ site.data.cv.pdf | relative_url }}" download="Muhammad_Isah_CV.pdf" type="application/pdf"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download CV (PDF)</a>
+  <a
+    class="chip chip-dl"
+    href="{{ site.data.cv.pdf | relative_url }}"
+    {% comment %}download="Muhammad_Isah_CV.pdf"{% endcomment %}
+    download="CV_Muhammad_Maikudi_ISAH.pdf"
+    type="application/pdf"
+  >
+    <svg
+      aria-hidden="true"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 3v12"/>
+      <path d="m7 10 5 5 5-5"/>
+      <path d="M5 21h14"/>
+    </svg>Download CV (PDF)</a>
   {%- endif %}
 </header>
 
@@ -21,6 +42,15 @@ permalink: /cv/
         <p class="what">{{ item.what }}{% if item.where %} <span class="where">{{ item.where }}</span>{% endif %}</p>
         {%- if item.note %}
         <div class="note">{{ item.note | markdownify }}</div>
+        {%- endif %}
+        {%- if item.bullets %}
+        <div class="note">
+          <ul class="plain">
+            {%- for b in item.bullets %}
+            <li>{{ b | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
         {%- endif %}
       </div>
     </li>

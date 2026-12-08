@@ -9,10 +9,19 @@ permalink: /papers/
   {%- if scholar %}<a class="chip" href="{{ scholar.url }}">Google Scholar</a>{% endif %}
 </header>
 
+<!-- Interactive μSR muon spin precession figure -->
 <figure class="muon" data-muon>
-  <canvas role="img" aria-label="A muon spin precessing in a local magnetic field, and the decaying oscillating asymmetry signal it produces."></canvas>
-  <figcaption>A μSR signal, live. A muon spin precesses at ω = γ<sub>μ</sub>B around the local field; the decay positrons give the asymmetry A(t) = A<sub>0</sub> cos(γ<sub>μ</sub>Bt + φ) e<sup>−λt</sup>. Move across the figure to change the field.</figcaption>
+  <canvas
+    role="img"
+    aria-label="A muon spin precessing in a local magnetic field, and the decaying oscillating asymmetry signal it produces."
+  ></canvas>
+  <figcaption>
+    A μSR signal demo. A muon spin precesses at ω = γ<sub>μ</sub>B around the local field;
+    the decay positrons give the asymmetry A(t) = A<sub>0</sub> cos(γ<sub>μ</sub>Bt + φ) e<sup>−λt</sup>.
+    Move across the figure to change the field.
+  </figcaption>
 </figure>
+
 <script src="{{ '/assets/js/muon.js' | relative_url }}" defer></script>
 
 {%- assign me = site.author.short | default: site.author.name -%}

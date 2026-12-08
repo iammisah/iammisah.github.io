@@ -3,36 +3,53 @@
 #  Each section is a list of rows: `when` sits in the left column,
 #  `what` is the bold line, `where` sits beside it, `note` below (Markdown ok).
 # ─────────────────────────────────────────────────────────────
-pdf: /assets/files/Muhammad_Isah_CV.pdf   # downloadable CV, linked from the CV page
+### pdf: /assets/files/Muhammad_Isah_CV.pdf   # downloadable CV, linked from the CV page
+pdf: /assets/files/CV_Muhammad_Maikudi_ISAH.pdf   # downloadable CV, linked from the CV page
+
 
 sections:
   - title: Experience
     items:
       - when: 2022 — 2025
         what: Post-doctoral fellow
-        where: Department of Physics and Astronomy, Università di Bologna
-        note: >-
-          *Probing novel quantum materials with strong spin-orbit coupling by using nuclei and muons as local
-          probes*, with Samuele Sanna. Ab-initio high-performance computation combined with spectroscopic
-          experiments; reports and collaboration with groups in Japan and Switzerland; supervision of intern students.
+        where: Department of Physics and Astronomy (DIFA), Università di Bologna
+        note: |
+          <strong>Project title:</strong> "<em>Probing novel quantum materials with strong spin-orbit coupling by using 
+          nuclei and muons as local probes</em>".
+          — <strong>Supervisor:</strong> Prof. Dr. Samuele Sanna.
+        bullets:
+          - Designed and performed high-impact research in materials science using ab-initio high-performance computation 
+            and spectroscopic experiments.
+          - Disseminated project objectives and results through article writing and publication, as well as seminars and 
+            presentations at conferences.
+          - Prepared and presented reports within the group and with collaborators in Japan and Switzerland.
+          - Collaborated with other researchers and principal investigators.
+          - Supervised intern students.
 
   - title: Research projects
     items:
       - when: Workflows
         what: AiiDA-Muon
-        note: FAIR automated workflows for the high-throughput computational study of muon embedding. Contributed to the early-stage methodology and software implementation.
+        note: >-
+          FAIR automated workflows for the high-throughput computational study of muon embedding. Contributed to the 
+          early-stage methodology and software implementation.
       - when: Software
         what: UNDI
-        note: Co-developed and tested the muon–nuclear dipolar interaction code, with Pietro Bonfà (µSR and NMR group, Parma).
-      - when: Double perovskites
+        note: Co-developed and tested the muon–nuclear dipolar interaction code, with Dr. Pietro Bonfà (µSR and NMR group, Parma).
+      - when: Perovskites
+      #- when: Double perovskites
         what: Spin-orbit coupling in Re-based double perovskites
         note: Combined DFT (+DMFT / Hubbard-I) calculations and experiments on magnetic behaviour.
       - when: Superconductors
         what: Time-reversal symmetry breaking
-        note: Muon effects in superconductors with spontaneous magnetisation seen by µSR, with the groups of Tom Lancaster (Durham) and Stephen Blundell (Oxford).
+        note: >-
+          Muon effects in superconductors with spontaneous magnetisation seen by µSR, with the groups of Dr. Tom Lancaster (Durham) 
+          and Prof. Stephen Blundell (Oxford).
       - when: Nanomagnets
         what: Tb-based molecular nanomagnets
-        note: Role of exchange interactions in spin dynamics, with the groups of Alessandro Lascialfari (Pavia), Lorenzo Sorace (Firenze) and Zaher Salman (PSI).
+        note: >-
+          Role of exchange interactions in spin dynamics, with the groups of Prof. Dr. Alessandro Lascialfari (Pavia), 
+          Prof. Dr. Lorenzo Sorace (Firenze) and Prof. Dr. Zaher Salman (PSI).
 
   - title: Education
     items:
@@ -40,25 +57,30 @@ sections:
         what: PhD in Physics
         where: Università di Parma
         note: >-
-          Thesis: *Muon sites and couplings in magnetic and superconducting materials: towards high-throughput
-          modelling*, supervised by Roberto De Renzi and Ifeanyi John Onuorah.
+          <strong>Thesis:</strong> "*Muon sites and couplings in magnetic and superconducting materials: towards high-throughput
+          modelling*", <strong>supervised by</strong> Prof. Dr. Roberto De Renzi and Dr. Ifeanyi John Onuorah.
       - when: 2017 — 2018
         what: Postgraduate Diploma, Condensed Matter Physics
         where: The Abdus Salam International Centre for Theoretical Physics (ICTP), Trieste
-        note: >-
-          Thesis: *Understanding force-charge correlations in bulk water*, supervised by Ali Hassanali,
-          Alessandro Laio and Emiliano Poli. One-year pre-PhD programme: 12 courses and a 3-month research project.
+        note: |
+          <strong>Thesis:</strong> "*Understanding force-charge correlations in bulk water*", <strong>supervised by</strong> 
+          Prof. Ali Hassanali, Prof. Alessandro Laio and Dr. Emiliano Poli. <br>
+          <small>**Note:** This is a one-year pre-PhD programme with 12 courses and a 3-month research project.</small>
+          <!-- One-year pre-PhD programme: 12 courses and a 3-month research project. -->
       - when: 2016 — 2017
         what: MSc in Theoretical and Applied Physics
         where: African University of Science and Technology (AUST), Abuja
         note: >-
-          Thesis: *Tight-binding descriptions of graphene and its derivatives*, supervised by Emine Kucukbenli.
+          <strong>Thesis:</strong> "*Tight-binding descriptions of graphene and its derivatives*", <strong>supervised by</strong> 
+          Dr. Emine Kucukbenli. <br>
+          <small>**Note:**This is an 18-month intensive Masters programme consisting of 14 courses and an independent research 
+          project.</small>
       - when: 2012 — 2016
         what: BSc in Physics
         where: Bayero University Kano
         note: >-
-          Thesis: *Numerical simulation of the radioactive decay law of Uranium-238 using MATLAB*, supervised by
-          Abdulkadir Muhammad Nura.
+          <strong>Thesis:</strong> "*Numerical simulation of the radioactive decay law of Uranium-238 using MATLAB*", 
+          <strong>supervised by</strong> Prof. Abdulkadir Muhammad Nura.
 
   - title: Awards & fellowships
     items:
@@ -82,7 +104,7 @@ sections:
         what: Best Physics Department Student Awards
       - when: 2011
         what: Third place, Nigerian Mathematics and Science Olympiad in Chemistry
-        where: State competition, Kano
+        where: State competition, Kano State, Nigeria
 
   - title: Talks & posters
     items:
@@ -144,14 +166,14 @@ sections:
       - when: 2019 — 2025
         what: STFC SCARF cluster
         where: Rutherford Appleton Laboratory
-        note: Collaborative access via Stephen Cottrell.
+        note: Collaborative access via Dr. Stephen Cottrell.
 
   - title: Skills
     compact: true
     items:
       - when: Tools
-        what: Python, Fortran, MATLAB, Linux, Git, LaTeX, VESTA, Origin, Gnuplot, XCrySDen
+        what: Python, Fortran, C/C++, MATLAB, Linux, Git/GitHub, LaTeX, VESTA, Origin, Gnuplot, XCrySDen, Qiskit (IBM)
       - when: Frameworks
-        what: Quantum ESPRESSO, CP2K, AiiDA, aiida-muon, musrfit, mulab, WiMDA (basic), UNDI
+        what: Quantum ESPRESSO, CP2K, AiiDA, aiida-muon, musrfit, mulab, WiMDA (basic), MUESR, UNDI
       - when: Languages
         what: English (proficient), Italian (intermediate), Hausa (native)
