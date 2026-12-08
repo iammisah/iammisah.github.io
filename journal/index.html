@@ -1,0 +1,80 @@
+---
+layout: default
+title: Journal
+permalink: /journal/
+width: wide
+description: Notes on μSR, computational materials science and the occasional essay.
+---
+<header class="journal-head">
+  <div>
+    <h1>Journal</h1>
+    <p class="dek">{{ page.description }}</p>
+  </div>
+  {%- assign used = 0 -%}
+  {%- for c in site.data.categories -%}{%- assign n = site.posts | where: "category", c[0] -%}{%- if n.size > 0 -%}{%- assign used = used | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- if used > 1 %}
+  <nav class="filters" aria-label="Filter entries">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    {%- for c in site.data.categories %}
+    {%- assign n = site.posts | where: "category", c[0] %}
+    {%- if n.size > 0 %}
+    <button type="button" data-filter="{{ c[0] }}" aria-pressed="false">{{ c[1].title }}</button>
+    {%- endif %}
+    {%- endfor %}
+  </nav>
+  {%- endif %}
+</header>
+
+{%- assign featured = site.posts | where: "featured", true | first | default: site.posts.first -%}
+
+{%- if featured %}
+<a class="feature entry" data-cat="{{ featured.category }}" href="{{ featured.url | relative_url }}">
+  {%- if featured.cover %}{% assign csrc = featured.cover | relative_url %}{% assign cstem = csrc | remove: ".jpg" %}{% if featured.avif %}<picture><source type="image/avif" srcset="{{ cstem }}-1200.avif 1200w, {{ cstem }}.avif 2000w" sizes="(max-width: 860px) 100vw, 640px">{% endif %}<img src="{{ csrc }}" alt="{{ featured.cover_alt | default: '' }}">{% if featured.avif %}</picture>{% endif %}{% endif %}
+  <div class="feature-text">
+    <p class="kicker">{{ site.data.categories[featured.category].title | default: featured.category }} · {{ featured.date | date: "%B %Y" }}{% if featured.location %} · {{ featured.location }}{% endif %}</p>
+    <h2>{{ featured.title }}</h2>
+    <p class="dek">{{ featured.dek | default: featured.excerpt | strip_html | truncatewords: 30 }}</p>
+  </div>
+</a>
+{%- endif %}
+
+<div class="grid">
+  {%- for post in site.posts %}
+  {%- if post.url == featured.url %}{% continue %}{% endif %}
+  <a class="card entry" data-cat="{{ post.category }}" href="{{ post.url | relative_url }}">
+    {%- if post.cover %}{% assign csrc = post.cover | relative_url %}{% assign cstem = csrc | remove: ".jpg" %}{% if post.avif %}<picture><source type="image/avif" srcset="{{ cstem }}-1200.avif">{% endif %}<img src="{{ csrc }}" alt="{{ post.cover_alt | default: '' }}" loading="lazy" decoding="async">{% if post.avif %}</picture>{% endif %}{% endif %}
+    <p class="kicker">{{ site.data.categories[post.category].title | default: post.category }} · {{ post.date | date: "%b %Y" }}</p>
+    <h3>{{ post.title }}</h3>
+    {%- if post.dek %}<p class="dek">{{ post.dek }}</p>{% endif %}
+  </a>
+  {%- endfor %}
+</div>
+
+<p class="empty" hidden>Nothing here yet.</p>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll(".filters button");
+    var entries = document.querySelectorAll(".entry");
+    var empty = document.querySelector(".empty");
+    function apply(cat) {
+      var shown = 0;
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filter === cat); });
+      entries.forEach(function (e) {
+        var on = cat === "all" || e.dataset.cat === cat;
+        e.hidden = !on; if (on) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        apply(b.dataset.filter);
+        var url = new URL(location.href);
+        if (b.dataset.filter === "all") url.searchParams.delete("c"); else url.searchParams.set("c", b.dataset.filter);
+        history.replaceState(null, "", url);
+      });
+    });
+    var start = new URLSearchParams(location.search).get("c");
+    if (start && document.querySelector('[data-filter="' + start + '"]')) apply(start);
+  })();
+</script>

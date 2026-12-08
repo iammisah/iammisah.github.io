@@ -1,0 +1,57 @@
+---
+layout: default
+title: About
+---
+<canvas class="sky" aria-hidden="true"></canvas>
+<script src="{{ '/assets/js/sky.js' | relative_url }}" defer></script>
+<section class="intro">
+  {%- if site.portrait and site.portrait != "" %}
+  <img class="portrait" src="{{ site.portrait | relative_url }}" alt="{{ site.author.name }}" width="96" height="96">
+  {%- endif %}
+  <p class="lede">Using muons and first-principles simulations to understand quantum materials.</p>
+  <p>
+    I am a computational materials scientist specialising in muon-spin spectroscopy (μSR), electronic structure
+    calculations and atomistic simulations. I combine density functional theory, high-performance computing and
+    local-probe experiments to study magnetic, superconducting and strongly correlated materials. More on the
+    <a href="{{ '/research/' | relative_url }}">research</a> and <a href="{{ '/software/' | relative_url }}">software</a> pages;
+    notes on the technique live in the <a href="{{ '/journal/' | relative_url }}">journal</a>.
+  </p>
+  <ul class="inline-links">
+    {%- for l in site.links %}
+    <li><a href="{{ l.url }}">{{ l.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section>
+  <h2 class="label">Now</h2>
+  <p>
+    I am looking for full-time or part-time roles in <strong>computational materials science</strong> and
+    <strong>data science / R&amp;D</strong>: postdoctoral, industry R&amp;D or staff-scientist positions starting late
+    2026 or early 2027. Open to relocation and remote work.
+  </p>
+</section>
+
+{%- if site.data.news %}
+<section>
+  <h2 class="label">News</h2>
+  <ul class="rows">
+    {%- for n in site.data.news limit: 5 %}
+    <li class="row"><span class="when">{{ n.date | date: "%b %Y" }}</span><span>{{ n.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+{%- if site.posts.size > 0 %}
+<section>
+  <h2 class="label">From the journal <a class="label-link" href="{{ '/journal/' | relative_url }}">All entries →</a></h2>
+  <ul class="rows">
+    {%- for post in site.posts limit: 3 %}
+    <li class="row"><span class="when">{{ post.date | date: "%b %Y" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<p class="visits" id="visits" hidden><span data-n></span> visitors so far</p>

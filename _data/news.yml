@@ -1,0 +1,11 @@
+# Short dated items shown on the About page (newest first). Markdown allowed.
+- date: 2026-03-01
+  text: "*Magnetic behavior of the 5d¹ Re-based double perovskite Sr₂ZnReO₆* published in [Physical Review B](https://doi.org/10.1103/2ngs-7x82)."
+- date: 2025-10-31
+  text: Completed my postdoctoral fellowship at the University of Bologna.
+- date: 2025-07-07
+  text: Oral presentation on Tb-based molecular nanomagnets at FisMat2025, Venice.
+- date: 2025-02-01
+  text: "*Automated computational workflows for muon spin spectroscopy* published in [Digital Discovery](https://pubs.rsc.org/dd/article/4/2/523/846183/Automated-computational-workflows-for-muon-spin)."
+- date: 2025-01-01
+  text: "*μSR evidence of a marked exchange-interaction effect on the local spin dynamics of Tb-based molecular nanomagnets* published in [Physical Review B](https://doi.org/10.1103/PhysRevB.111.014444)."

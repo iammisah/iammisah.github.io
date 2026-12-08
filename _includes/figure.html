@@ -1,0 +1,8 @@
+{%- comment -%}
+  One photo with an optional caption.
+  {% include figure.html src="/assets/img/…/photo.jpg" caption="Words." size="wide" %}
+  size: (empty) = text width · "wide" = breaks out of the text column · "full" = edge to edge
+{%- endcomment -%}
+{%- assign src = include.src | relative_url -%}{%- assign stem = src | remove: ".jpg" -%}
+{%- if include.size == "full" -%}{%- assign sz = "100vw" -%}{%- elsif include.size == "wide" -%}{%- assign sz = "(max-width: 1120px) 100vw, 1080px" -%}{%- else -%}{%- assign sz = "(max-width: 680px) 100vw, 640px" -%}{%- endif -%}
+<figure class="figure {{ include.size }}">{% if page.avif %}<picture><source type="image/avif" srcset="{{ stem }}-600.avif 600w, {{ stem }}-1000.avif 1000w, {{ stem }}.avif {{ page.full_w | default: 1600 }}w" sizes="{{ sz }}">{% endif %}<img src="{{ src }}" alt="{{ include.alt | default: include.caption | strip_html }}" loading="lazy" decoding="async">{% if page.avif %}</picture>{% endif %}{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

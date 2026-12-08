@@ -1,0 +1,157 @@
+# ─────────────────────────────────────────────────────────────
+#  CV — from Muhammad's CV (CV_ISAH.pdf). Check every date and detail.
+#  Each section is a list of rows: `when` sits in the left column,
+#  `what` is the bold line, `where` sits beside it, `note` below (Markdown ok).
+# ─────────────────────────────────────────────────────────────
+pdf: /assets/files/Muhammad_Isah_CV.pdf   # downloadable CV, linked from the CV page
+
+sections:
+  - title: Experience
+    items:
+      - when: 2022 — 2025
+        what: Post-doctoral fellow
+        where: Department of Physics and Astronomy, Università di Bologna
+        note: >-
+          *Probing novel quantum materials with strong spin-orbit coupling by using nuclei and muons as local
+          probes*, with Samuele Sanna. Ab-initio high-performance computation combined with spectroscopic
+          experiments; reports and collaboration with groups in Japan and Switzerland; supervision of intern students.
+
+  - title: Research projects
+    items:
+      - when: Workflows
+        what: AiiDA-Muon
+        note: FAIR automated workflows for the high-throughput computational study of muon embedding. Contributed to the early-stage methodology and software implementation.
+      - when: Software
+        what: UNDI
+        note: Co-developed and tested the muon–nuclear dipolar interaction code, with Pietro Bonfà (µSR and NMR group, Parma).
+      - when: Double perovskites
+        what: Spin-orbit coupling in Re-based double perovskites
+        note: Combined DFT (+DMFT / Hubbard-I) calculations and experiments on magnetic behaviour.
+      - when: Superconductors
+        what: Time-reversal symmetry breaking
+        note: Muon effects in superconductors with spontaneous magnetisation seen by µSR, with the groups of Tom Lancaster (Durham) and Stephen Blundell (Oxford).
+      - when: Nanomagnets
+        what: Tb-based molecular nanomagnets
+        note: Role of exchange interactions in spin dynamics, with the groups of Alessandro Lascialfari (Pavia), Lorenzo Sorace (Firenze) and Zaher Salman (PSI).
+
+  - title: Education
+    items:
+      - when: 2019 — 2022
+        what: PhD in Physics
+        where: Università di Parma
+        note: >-
+          Thesis: *Muon sites and couplings in magnetic and superconducting materials: towards high-throughput
+          modelling*, supervised by Roberto De Renzi and Ifeanyi John Onuorah.
+      - when: 2017 — 2018
+        what: Postgraduate Diploma, Condensed Matter Physics
+        where: The Abdus Salam International Centre for Theoretical Physics (ICTP), Trieste
+        note: >-
+          Thesis: *Understanding force-charge correlations in bulk water*, supervised by Ali Hassanali,
+          Alessandro Laio and Emiliano Poli. One-year pre-PhD programme: 12 courses and a 3-month research project.
+      - when: 2016 — 2017
+        what: MSc in Theoretical and Applied Physics
+        where: African University of Science and Technology (AUST), Abuja
+        note: >-
+          Thesis: *Tight-binding descriptions of graphene and its derivatives*, supervised by Emine Kucukbenli.
+      - when: 2012 — 2016
+        what: BSc in Physics
+        where: Bayero University Kano
+        note: >-
+          Thesis: *Numerical simulation of the radioactive decay law of Uranium-238 using MATLAB*, supervised by
+          Abdulkadir Muhammad Nura.
+
+  - title: Awards & fellowships
+    items:
+      - when: 2020
+        what: ISMS Young Scientist Best Poster Award
+        where: µSR2020, Parma
+        note: For a high-throughput DFT framework for muon-site calculations.
+      - when: 2019
+        what: Italian Ministry of Education PhD scholarship
+      - when: 2017
+        what: UNESCO/IAEA study grant
+        where: Italy
+      - when: 2017
+        what: Best Master's Graduate Award
+        where: AUST, Abuja
+      - when: 2016
+        what: Full scholarship for Master's studies
+      - when: 2016
+        what: Prof. G.G. Parfitt Prize for Best Final Year Physics Student
+      - when: 2013 — 2016
+        what: Best Physics Department Student Awards
+      - when: 2011
+        what: Third place, Nigerian Mathematics and Science Olympiad in Chemistry
+        where: State competition, Kano
+
+  - title: Talks & posters
+    items:
+      - when: Jul 2025
+        what: μSR evidence of a marked exchange-interaction effect on the local spin dynamics of Tb-based molecular nanomagnets
+        where: FisMat2025, Venice — oral
+        note: "[Event page](https://eventi.cnism.it/fismat2025/submission/view/14274498961132243192.html)"
+      - when: Jun 2024
+        what: International Conference on Magnetism (ICM2024)
+        where: Bologna — oral
+        note: "[Event page](https://www.icm2024.org/)"
+      - when: Feb 2024
+        what: Anomalous cascade of transitions in Sr₂ZnReO₆ with strong spin-orbit coupling
+        where: MAGNET2024, Milan — poster
+        note: "[Event page](https://www.aimagn.org/2025/09/16/magnet-2024/)"
+      - when: Feb 2024
+        what: Anomalous spin dynamics of Tb-based molecular nanomagnets
+        where: MAGNET2024, Milan — poster
+      - when: Aug 2022
+        what: Calculating muon sites and couplings from a high-throughput modelling perspective
+        where: 15th International Conference on Muon Spin Rotation, Parma — poster and oral
+        note: "[Event page](https://indico.stfc.ac.uk/event/53/)"
+      - when: Feb 2021
+        what: High-throughput muon site modelling
+        where: 7th Italian Conference on Magnetism, Florence (remote) — oral
+        note: "[Event page](http://www.iccom.cnr.it/magnet2021/index.html)"
+      - when: Sep 2020
+        what: High-throughput characterization of muon sites
+        where: Muon Site Calculation Meeting, UK (remote) — oral
+        note: "[Event page](https://muon-spectroscopy-computational-project.github.io/funding.html)"
+      - when: Feb 2020
+        what: Predicting muon embedding sites and fields in selected magnetic material
+        where: 5th Italian School on Magnetism, Rome — poster
+        note: "[Event page](https://www.aimagn.org/2020/12/07/roma-2020-5th-edition/)"
+
+  - title: Schools
+    items:
+      - when: Sep 2019
+        what: Autumn School on Correlated Electrons — Many-Body Methods for Real Materials
+        where: Forschungszentrum Jülich
+      - when: Sep 2019
+        what: Advanced School on Neutrons and Muons for Magnetism
+        where: Ispra (Varese)
+      - when: Jul 2019
+        what: International Advanced School in Muon Spectroscopy
+        where: ISIS, Didcot
+      - when: Feb 2019
+        what: 15th Advanced School on Parallel Computing
+        where: CINECA, Bologna
+
+  - title: Computational grants
+    items:
+      - when: 2020 — 2021
+        what: SUPER, CINECA — 660,000 CPU hours (PI)
+        note: "*High-throughput characterization of muon sites*."
+      - when: 2019 — 2020
+        what: ISCRA Type C, CINECA — 55,000 CPU hours (PI)
+        note: "*DFT search of muon localization sites and induced perturbations in selected magnetic and superconducting systems*."
+      - when: 2019 — 2025
+        what: STFC SCARF cluster
+        where: Rutherford Appleton Laboratory
+        note: Collaborative access via Stephen Cottrell.
+
+  - title: Skills
+    compact: true
+    items:
+      - when: Tools
+        what: Python, Fortran, MATLAB, Linux, Git, LaTeX, VESTA, Origin, Gnuplot, XCrySDen
+      - when: Frameworks
+        what: Quantum ESPRESSO, CP2K, AiiDA, aiida-muon, musrfit, mulab, WiMDA (basic), UNDI
+      - when: Languages
+        what: English (proficient), Italian (intermediate), Hausa (native)

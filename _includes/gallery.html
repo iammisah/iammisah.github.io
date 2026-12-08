@@ -1,0 +1,12 @@
+{%- comment -%}
+  A row of photos sharing one caption.
+  {% include gallery.html images="/a.jpg, /b.jpg, /c.jpg" caption="Words." size="wide" %}
+  Optional ratios="1.5, 0.67, 0.67" (width ÷ height of each photo): photos then keep
+  their own shape and line up at a common height. Without ratios they are cropped to 4:5.
+{%- endcomment -%}
+{%- assign imgs = include.images | split: "," -%}
+{%- assign ncols = include.cols | default: imgs.size -%}
+{%- assign colw = 1080 | divided_by: ncols -%}
+{%- if include.ratios -%}{%- assign rs = include.ratios | split: "," -%}{%- endif -%}
+{%- if include.size == "full" -%}{%- assign one = "100vw" -%}{%- elsif include.size == "narrow" -%}{%- assign one = "(max-width: 680px) 100vw, 640px" -%}{%- else -%}{%- assign one = "(max-width: 1120px) 100vw, 1080px" -%}{%- endif -%}
+<figure class="gallery {{ include.size | default: 'wide' }}{% if include.ratios %} natural{% endif %}" style="--cols: {{ include.cols | default: imgs.size }}"><div class="gallery-grid">{% for img in imgs %}{% assign src = img | strip | relative_url %}{% assign stem = src | remove: ".jpg" %}{% if page.avif %}<picture><source type="image/avif" srcset="{{ stem }}-600.avif 600w, {{ stem }}-1000.avif 1000w, {{ stem }}.avif {{ page.full_w | default: 1600 }}w" sizes="{% if ncols > 1 %}(max-width: 560px) 50vw, {{ colw }}px{% else %}{{ one }}{% endif %}">{% endif %}<img src="{{ src }}" alt="" loading="lazy" decoding="async"{% if include.ratios %} style="flex: {{ rs[forloop.index0] | strip }} 1 0; aspect-ratio: {{ rs[forloop.index0] | strip }}"{% endif %}>{% if page.avif %}</picture>{% endif %}{% endfor %}</div>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>

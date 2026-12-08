@@ -1,0 +1,44 @@
+---
+layout: default
+title: Software
+permalink: /software/
+description: Open-source tools for μSR simulation and analysis.
+---
+<header class="page-head">
+  <h1>Software</h1>
+  {%- assign gh = site.links | where: "title", "GitHub" | first %}
+  {%- if gh %}<a class="chip" href="{{ gh.url }}">GitHub</a>{% endif %}
+</header>
+
+<section class="cv-section">
+  <ul class="rows">
+    <li class="row">
+      <span class="when">Library</span>
+      <div>
+        <p class="what"><a href="https://github.com/bonfus/undi">UNDI</a></p>
+        <div class="note"><p>mUon Nuclear Dipolar Interaction: a small Python library that computes the time dependence of the spin polarisation of a muon interacting with neighbouring nuclei in a solid. Co-developed and tested with Pietro Bonfà.</p></div>
+      </div>
+    </li>
+    <li class="row">
+      <span class="when">Workflow</span>
+      <div>
+        <p class="what"><a href="https://github.com/positivemuon/aiida-muon">aiida-muon</a></p>
+        <div class="note"><p>An <a href="https://aiida.net/">AiiDA</a> workflow plugin that finds candidate muon implantation sites and the contact hyperfine contribution to the local field. Candidate sites come from DFT relaxations with Quantum ESPRESSO (through its AiiDA plugin) followed by symmetry analysis. I contributed to the early-stage methodology and implementation.</p></div>
+      </div>
+    </li>
+    <li class="row">
+      <span class="when">Fitting</span>
+      <div>
+        <p class="what"><a href="https://github.com/jazmaryphy/lmfit_global">lmfit-global</a></p>
+        <div class="note"><p>A global (or single-run) curve-fitting framework built on <a href="https://lmfit.github.io/lmfit-py/index.html">LMFIT</a> for multi-component and multi-dataset fitting problems in Python.</p></div>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section>
+  <h2 class="label">Also used</h2>
+  <ul class="rows compact">
+    <li class="row"><span class="when">μSR utilities</span><span>musrfit, mulab</span></li>
+  </ul>
+</section>

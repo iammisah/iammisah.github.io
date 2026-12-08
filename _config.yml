@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────
+#  Site settings — edit these first
+# ─────────────────────────────────────────────────────────────
+title: Muhammad Maikudi Isah
+subtitle: Computational Materials Scientist   # shown in grey under the name in the header
+tagline: Computational materials scientist — muon-spin spectroscopy, DFT and quantum materials.
+description: >-
+  Muhammad Maikudi Isah — computational materials scientist working on muon-spin
+  spectroscopy (μSR), density functional theory and magnetic, superconducting and
+  spin-orbit coupled quantum materials. Based in Parma, Italy.
+lang: en
+
+# For a user site (repo named <username>.github.io): url is https://<username>.github.io and baseurl is "".
+url: "https://iammisah.github.io"
+baseurl: ""
+
+author:
+  name: Muhammad Maikudi Isah
+  short: M. M. Isah        # bolded automatically in author lists on the Papers page
+
+# Optional square portrait shown on the About page. Leave empty for none.
+portrait: /assets/img/portrait.jpg
+
+# Links under the bio on the About page.
+links:
+  - title: Google Scholar
+    url: "https://scholar.google.com/citations?user=5yncuH8AAAAJ"
+  - title: ORCID
+    url: "https://orcid.org/0000-0002-6615-2977"
+  - title: LinkedIn
+    url: "https://www.linkedin.com/in/iammisah"
+  - title: GitHub
+    url: "https://github.com/iammisah"
+  - title: Email
+    url: "mailto:muhammadmaikudi.isah@gmail.com"
+
+# ─────────────────────────────────────────────────────────────
+#  Build settings — normally no need to touch
+# ─────────────────────────────────────────────────────────────
+permalink: /journal/:year/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+feed:
+  path: journal/feed.xml
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

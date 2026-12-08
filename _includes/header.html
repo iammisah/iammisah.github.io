@@ -1,0 +1,17 @@
+<header class="site-header shell {{ include.width }}">
+  <a class="site-brand" href="{{ '/' | relative_url }}">
+    <span class="site-name">{{ site.title }}</span>
+    {%- if site.subtitle %}<span class="site-sub">{{ site.subtitle }}</span>{% endif %}
+  </a>
+  <nav class="site-nav" aria-label="Main">
+    {%- for item in site.data.navigation -%}
+      {%- assign active = false -%}
+      {%- if item.url == "/" -%}
+        {%- if page.url == "/" or page.url == "/index.html" -%}{%- assign active = true -%}{%- endif -%}
+      {%- elsif page.url contains item.url -%}
+        {%- assign active = true -%}
+      {%- endif %}
+    <a href="{{ item.url | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {%- endfor %}
+  </nav>
+</header>

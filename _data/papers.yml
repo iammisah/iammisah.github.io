@@ -1,0 +1,199 @@
+# ─────────────────────────────────────────────────────────────
+#  Papers — newest first; grouped by `year`.
+#  Every field except title/authors/year is optional; empty links are hidden.
+#  Links: doi · journal (non-DOI publisher page) · arxiv · pdf (open-access copy)
+# ─────────────────────────────────────────────────────────────
+- title: Magnetic behavior of the 5<i>d</i><sup>1</sup> Re-based double perovskite Sr<sub>2</sub>ZnReO<sub>6</sub>
+  authors: M. M. Isah, B. Dalal, X. Kang, D. Fiore Mosca, I. J. Onuorah, V. Scagnoli, P. Bonfà, R. De Renzi, A. A. Belik, C. Franchini, K. Yamaura, S. Sanna
+  venue: Physical Review B 113, 104431
+  year: 2026
+  links:
+    doi: https://doi.org/10.1103/2ngs-7x82
+    pdf: https://iris.unimore.it/retrieve/bb574015-b5f6-46ef-a3ca-38bac06dbcd8/2ngs-7x82.pdf
+  bibtex: |
+    @article{isah2026magnetic,
+      title  = {Magnetic behavior of the $5d^1$ Re-based double perovskite $\text{Sr}_2\text{ZnReO}_6$},
+      author = {Isah, M. M. and Dalal, B. and Kang, X. and Fiore Mosca, D. and Onuorah, I. J. and Scagnoli, V. and Bonfà, P. and De Renzi, R. and Belik, A. A. and Franchini, C. and Yamaura, K. and Sanna, S.},
+      journal = {Physical Review B},
+      volume = {113},
+      pages  = {104431},
+      year   = {2026},
+      doi    = {10.1103/2ngs-7x82}
+    }
+
+- title: Automated computational workflows for muon spin spectroscopy
+  authors: I. J. Onuorah, M. Bonacci, M. M. Isah, M. Mazzani, R. De Renzi, G. Pizzi, P. Bonfà
+  venue: Digital Discovery 4, 523
+  year: 2025
+  links:
+    journal: https://pubs.rsc.org/dd/article/4/2/523/846183/Automated-computational-workflows-for-muon-spin
+    pdf: https://iris.unimore.it/retrieve/handle/11380/1375349/785889/d4dd00314d.pdf
+  bibtex: |
+    @article{onuorah2025automated,
+      title  = {Automated computational workflows for muon spin spectroscopy},
+      author = {Onuorah, I. J. and Bonacci, M. and Isah, M. M. and Mazzani, M. and De Renzi, R. and Pizzi, G. and Bonfà, P.},
+      journal = {Digital Discovery},
+      volume = {4},
+      pages  = {523},
+      year   = {2025}
+    }
+
+- title: Magnetic properties of Ge, Re and Cr substituted Fe<sub>5</sub>SiB<sub>2</sub>
+  authors: M. Casadei, M. M. Isah, R. Cabassi, G. Trevisi, S. Fabbrici, M. Belli, C. de Julián Fernández, G. Allodi, V. Fournée, S. Sanna, F. Albertini
+  venue: Journal of Alloys and Compounds 1026, 180346
+  year: 2025
+  links:
+    doi: https://doi.org/10.1016/j.jallcom.2025.180346
+    pdf: https://cris.unibo.it/retrieve/handle/11585/1028025/ad0806f5-c5f1-4940-b98f-5e9875018342/2025_JoAC1026_180346_Fe5SiB2_Casadei2025.pdf
+  bibtex: |
+    @article{casadei2025magnetic,
+      title  = {Magnetic properties of Ge, Re and Cr substituted $\text{Fe}_5\text{SiB}_2$},
+      author = {Casadei, M. and Isah, M. M. and Cabassi, R. and Trevisi, G. and Fabbrici, S. and Belli, M. and de Julián Fernández, C. and Allodi, G. and Fournée, V. and Sanna, S. and Albertini, F.},
+      journal = {Journal of Alloys and Compounds},
+      volume = {1026},
+      pages  = {180346},
+      year   = {2025},
+      doi    = {10.1016/j.jallcom.2025.180346}
+    }
+
+- title: μSR evidence of a marked exchange-interaction effect on the local spin dynamics of Tb-based molecular nanomagnets
+  authors: M. M. Isah, L. Sorace, A. Lascialfari, P. Arosio, Z. Salman, A. M. Nogueira, G. Poneti, M. Mariani, S. Sanna
+  venue: Physical Review B 111, 014444
+  year: 2025
+  links:
+    doi: https://doi.org/10.1103/PhysRevB.111.014444
+    pdf: https://cris.unibo.it/bitstream/11585/1010874/1/2025_PRB111_014444_Tb-based_Muhammad2025.pdf
+  bibtex: |
+    @article{isah2025musr,
+      title  = {$\mu$SR evidence of a marked exchange-interaction effect on the local spin dynamics of Tb-based molecular nanomagnets},
+      author = {Isah, M. M. and Sorace, L. and Lascialfari, A. and Arosio, P. and Salman, Z. and Nogueira, A. M. and Poneti, G. and Mariani, M. and Sanna, S.},
+      journal = {Physical Review B},
+      volume = {111},
+      pages  = {014444},
+      year   = {2025},
+      doi    = {10.1103/PhysRevB.111.014444}
+    }
+
+- title: Unraveling the magnetic ground state in the alkali-metal lanthanide oxide Na<sub>2</sub>PrO<sub>3</sub>
+  authors: I. J. Onuorah, J. Frassineti, Q. Wang, M. M. Isah, P. Bonfà, J. G. Rau, J. A. Rodriguez-Rivera, A. I. Kolesnikov, V. F. Mitrović, S. Sanna, K. W. Plumb
+  venue: Physical Review B 110, 064425
+  year: 2024
+  links:
+    doi: https://doi.org/10.1103/PhysRevB.110.064425
+    pdf: https://cris.unibo.it/bitstream/11585/984075/1/2024_PRB110_064425_Na2PrO3_Ifeany2024.pdf
+  bibtex: |
+    @article{onuorah2024unraveling,
+      title  = {Unraveling the magnetic ground state in the alkali-metal lanthanide oxide $\text{Na}_2\text{PrO}_3$},
+      author = {Onuorah, I. J. and Frassineti, J. and Wang, Q. and Isah, M. M. and Bonfà, P. and Rau, J. G. and Rodriguez-Rivera, J. A. and Kolesnikov, A. I. and Mitrović, V. F. and Sanna, S. and Plumb, K. W.},
+      journal = {Physical Review B},
+      volume = {110},
+      pages  = {064425},
+      year   = {2024},
+      doi    = {10.1103/PhysRevB.110.064425}
+    }
+
+- title: Magnetic properties and muon localization in Cr<sub>2</sub>S<sub>3</sub>
+  authors: M. M. Isah, R. De Renzi, I. J. Onuorah
+  venue: 'Journal of Physics: Conference Series 2462, 012006'
+  year: 2023
+  links:
+    journal: https://iopscience.iop.org/article/10.1088/1742-6596/2462/1/012006/meta
+  bibtex: |
+    @inproceedings{isah2023magnetic,
+      title  = {Magnetic properties and muon localization in $\text{Cr}_2\text{S}_3$},
+      author = {Isah, M. M. and De Renzi, R. and Onuorah, I. J.},
+      booktitle = {Journal of Physics: Conference Series},
+      volume = {2462},
+      pages  = {012006},
+      year   = {2023}
+    }
+
+- title: Entanglement between Muon and <i>I</i> &gt; ½ Nuclear Spins as a Probe of Charge Environment
+  authors: P. Bonfà, J. Frassineti, J. M. Wilkinson, G. Prando, M. M. Isah, C. Wang, T. Spina, B. Joseph, V. F. Mitrović, R. De Renzi, S. J. Blundell, S. Sanna
+  venue: Physical Review Letters 129, 097205
+  year: 2022
+  links:
+    doi: https://doi.org/10.1103/PhysRevLett.129.097205
+    pdf: https://air.unipr.it/retrieve/426e557a-3844-4cf5-aafd-47b9fa76819b/postprint1.pdf
+  bibtex: |
+    @article{bonf2022entanglement,
+      title  = {Entanglement between Muon and $I > \frac{1}{2}$ Nuclear Spins as a Probe of Charge Environment},
+      author = {Bonfà, P. and Frassineti, J. and Wilkinson, J. M. and Prando, G. and Isah, M. M. and Wang, C. and Spina, T. and Joseph, B. and Mitrović, V. F. and De Renzi, R. and Blundell, S. J. and Sanna, S.},
+      journal = {Physical Review Letters},
+      volume = {129},
+      pages  = {097205},
+      year   = {2022},
+      doi    = {10.1103/PhysRevLett.129.097205}
+    }
+
+- title: Frustrated network of indirect exchange paths between tetrahedrally coordinated Co in Ba<sub>2</sub>CoO<sub>4</sub>
+  authors: I. J. Onuorah, M. M. Isah, R. De Renzi, P. Bonfà
+  venue: Physical Review Materials 5, 124407
+  year: 2021
+  links:
+    doi: https://doi.org/10.1103/PhysRevMaterials.5.124407
+    pdf: https://journals.aps.org/prmaterials/pdf/10.1103/PhysRevMaterials.5.124407
+  bibtex: |
+    @article{onuorah2021frustrated,
+      title  = {Frustrated network of indirect exchange paths between tetrahedrally coordinated Co in $\text{Ba}_2\text{CoO}_4$},
+      author = {Onuorah, I. J. and Isah, M. M. and De Renzi, R. and Bonfà, P.},
+      journal = {Physical Review Materials},
+      volume = {5},
+      pages  = {124407},
+      year   = {2021},
+      doi    = {10.1103/PhysRevMaterials.5.124407}
+    }
+
+- title: Intrinsic Nature of Spontaneous Magnetic Fields in Superconductors with Time-Reversal Symmetry Breaking
+  authors: B. M. Huddart, I. J. Onuorah, M. M. Isah, P. Bonfà, S. J. Blundell, S. J. Clark, R. De Renzi, T. Lancaster
+  venue: Physical Review Letters 127, 237002
+  year: 2021
+  links:
+    doi: https://doi.org/10.1103/PhysRevLett.127.237002
+    pdf: https://air.unipr.it/retrieve/25cdd935-2c18-4897-9248-f80022b72b87/postprint.pdf
+  bibtex: |
+    @article{huddart2021intrinsic,
+      title  = {Intrinsic Nature of Spontaneous Magnetic Fields in Superconductors with Time-Reversal Symmetry Breaking},
+      author = {Huddart, B. M. and Onuorah, I. J. and Isah, M. M. and Bonfà, P. and Blundell, S. J. and Clark, S. J. and De Renzi, R. and Lancaster, T.},
+      journal = {Physical Review Letters},
+      volume = {127},
+      pages  = {237002},
+      year   = {2021},
+      doi    = {10.1103/PhysRevLett.127.237002}
+    }
+
+- title: Ab initio modeling and experimental investigation of Fe<sub>2</sub>P by DFT and spin spectroscopies
+  authors: P. Bonfà, M. M. Isah, B. A. Frandsen, E. J. Gibson, E. Bruck, I. J. Onuorah, R. De Renzi, G. Allodi
+  venue: Physical Review Materials 5, 044411
+  year: 2021
+  links:
+    doi: https://doi.org/10.1103/PhysRevMaterials.5.044411
+    pdf: https://repository.tudelft.nl/file/File_28941bb7-c5b3-42d5-b783-9607e78e0395?preview=1
+  bibtex: |
+    @article{bonf2021ab,
+      title  = {Ab initio modeling and experimental investigation of $\text{Fe}_2\text{P}$ by DFT and spin spectroscopies},
+      author = {Bonfà, P. and Isah, M. M. and Frandsen, B. A. and Gibson, E. J. and Bruck, E. and Onuorah, I. J. and De Renzi, R. and Allodi, G.},
+      journal = {Physical Review Materials},
+      volume = {5},
+      pages  = {044411},
+      year   = {2021},
+      doi    = {10.1103/PhysRevMaterials.5.044411}
+    }
+
+- title: 'UNDI: An open-source library to simulate muon-nuclear interactions in solids'
+  authors: P. Bonfà, J. Frassineti, M. M. Isah, I. J. Onuorah, S. Sanna
+  venue: Computer Physics Communications 260, 107719
+  year: 2021
+  links:
+    doi: https://doi.org/10.1016/j.cpc.2020.107719
+    pdf: https://cris.unibo.it/bitstream/11585/802815/4/2021_CPC260_UNDI_Bonfa2021_final.pdf
+  bibtex: |
+    @article{bonf2021undi,
+      title  = {UNDI: An open-source library to simulate muon-nuclear interactions in solids},
+      author = {Bonfà, P. and Frassineti, J. and Isah, M. M. and Onuorah, I. J. and Sanna, S.},
+      journal = {Computer Physics Communications},
+      volume = {260},
+      pages  = {107719},
+      year   = {2021},
+      doi    = {10.1016/j.cpc.2020.107719}
+    }

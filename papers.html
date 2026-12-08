@@ -1,0 +1,63 @@
+---
+layout: default
+title: Papers
+permalink: /papers/
+---
+<header class="page-head">
+  <h1>Papers</h1>
+  {%- assign scholar = site.links | where: "title", "Google Scholar" | first %}
+  {%- if scholar %}<a class="chip" href="{{ scholar.url }}">Google Scholar</a>{% endif %}
+</header>
+
+<figure class="muon" data-muon>
+  <canvas role="img" aria-label="A muon spin precessing in a local magnetic field, and the decaying oscillating asymmetry signal it produces."></canvas>
+  <figcaption>A μSR signal, live. A muon spin precesses at ω = γ<sub>μ</sub>B around the local field; the decay positrons give the asymmetry A(t) = A<sub>0</sub> cos(γ<sub>μ</sub>Bt + φ) e<sup>−λt</sup>. Move across the figure to change the field.</figcaption>
+</figure>
+<script src="{{ '/assets/js/muon.js' | relative_url }}" defer></script>
+
+{%- assign me = site.author.short | default: site.author.name -%}
+{%- assign bold_me = "<b>" | append: me | append: "</b>" -%}
+{%- assign years = site.data.papers | group_by: "year" -%}
+{%- for group in years %}
+<section class="paper-year">
+  <h2 class="label">{{ group.name }}</h2>
+  <ol class="papers">
+    {%- for p in group.items %}
+    <li class="paper">
+      {%- assign main = p.links.doi | default: p.links.journal | default: p.links.arxiv | default: p.links.pdf %}
+      <p class="paper-title">{% if main and main != "" %}<a href="{{ main }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</p>
+      <p class="paper-authors">{{ p.authors | replace: me, bold_me }}</p>
+      <p class="paper-venue">{{ p.venue }}</p>
+      <div class="paper-links">
+        {%- for l in p.links %}{% if l[1] and l[1] != "" %}
+        <a class="chip" href="{{ l[1] }}">{% case l[0] %}{% when "arxiv" %}arXiv{% when "pdf" %}PDF{% when "doi" %}DOI{% when "journal" %}Journal{% else %}{{ l[0] | capitalize }}{% endcase %}</a>
+        {%- endif %}{% endfor %}
+        {%- if p.abstract %}
+        <button class="chip" type="button" aria-expanded="false" data-panel="abstract">Abstract</button>
+        {%- endif %}
+        {%- if p.bibtex %}
+        <button class="chip" type="button" aria-expanded="false" data-panel="bibtex">BibTeX</button>
+        {%- endif %}
+      </div>
+      {%- if p.abstract %}
+      <p class="paper-abstract" data-panel="abstract" hidden>{{ p.abstract }}</p>
+      {%- endif %}
+      {%- if p.bibtex %}
+      <pre class="bibtex" data-panel="bibtex" hidden>{{ p.bibtex | strip | xml_escape }}</pre>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endfor %}
+
+<script>
+  document.querySelectorAll(".paper button[data-panel]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var panel = btn.closest(".paper").querySelector('[data-panel="' + btn.dataset.panel + '"]:not(button)');
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", open);
+      panel.hidden = !open;
+    });
+  });
+</script>
