@@ -21,7 +21,7 @@ there is no build step on your side.
 | News items on the front page | `_data/news.yml` |
 | Research page | `research.html` |
 | Software page | `software.html` |
-| CV (and the PDF at `assets/files/Muhammad_Isah_CV.pdf`) | `_data/cv.yml` |
+| CV (and the PDF at `assets/files/CV_Muhammad_Maikudi_ISAH.pdf`) | `_data/cv.yml` |
 | Papers | `_data/papers.yml` |
 | Navigation | `_data/navigation.yml` |
 | Colours, fonts, spacing | `assets/css/style.css` (tokens at the top) |
@@ -55,7 +55,7 @@ bundle exec jekyll serve     # → http://localhost:4000
 
 - Fonts (Inter, Newsreader — SIL Open Font License) are self-hosted in `assets/fonts/`.
 - Light/dark follows the visitor's system; the footer toggle overrides it.
-- The About background (`assets/js/sky.js`) and the Papers μSR figure (`assets/js/muon.js`) respect
+- The About background (`assets/js/slit.js`) and the Papers μSR figure (`assets/js/muon.js`) respect
   "reduce motion" and pause when off screen.
 - The visitor counter (`assets/js/visits.js`) uses the free abacus.jasoncameron.dev service; delete the script
   tag in `_layouts/default.html` and the `#visits` line in `index.html` to remove it.

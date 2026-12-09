@@ -19,11 +19,13 @@
   var canvas = root.querySelector("canvas"), ctx = canvas.getContext("2d");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ── model (lattice units: cations at integer (i, j), anions on the bonds) ──
+  // ## model (lattice units: cations at integer (i, j), anions on the bonds) #############################################################
   var GAMMA = 135.5;          // MHz / T
   var TSCALE = 0.007;         // tesla per unit of summed dipole field (illustrative)
-  var TMAX = 0.5;             // µs shown on the time axis
-  var LAMBDA = 2.5, DELTA = 7;// µs⁻¹
+  var TMAX = 0.6;             // µs shown on the time axis (OLD) , 0.5
+  //var TMAX = 1.0;             // µs shown on the time axis
+  var LAMBDA = 2.5, DELTA = 7;// µs⁻¹ // (OLD)
+  //var LAMBDA = 1.6, DELTA = 7;// µs⁻¹
   var WELLS = [               // [du, dv, depth, width] relative to a cell origin
     [0.5, 0.22, 1.0, 0.09], [0.5, -0.22, 1.0, 0.09],      // type A: off the horizontal-bond anions
     [0.22, 0.5, 0.8, 0.09], [-0.22, 0.5, 0.8, 0.09],      // type B: off the vertical-bond anions
@@ -74,7 +76,7 @@
     return Math.cos(2 * Math.PI * m.f * t) * Math.exp(-LAMBDA * t);
   }
 
-  // ── layout / colours ───────────────────────────────────────────────────────
+  // ## layout / colours #############################################################
   var W = 0, H = 0, dpr = 1, stacked = false, Wl = 0, Hl = 0, a = 60, U0 = -0.25, V0 = -0.15;
   var colors = {}, pot = null, raf = 0, visible = true, last = 0;
   function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
@@ -112,7 +114,7 @@
   function sx(u) { return (u - U0) * a; }
   function sy(v) { return (v - V0) * a; }
 
-  // ── state machine for one implantation ─────────────────────────────────────
+  // ## state machine for one implantation #############################################################
   var T_IMPLANT = 0.9, T_RELAX = 2.4, T_FIELD = 3.0, T_SIGNAL = 7.0, T_NEXT = 9.6;
   var run = null, ghost = null, cycle = 0, userClicked = false;
   function implant(u, v) {
@@ -130,7 +132,7 @@
   }
   function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
 
-  // ── drawing ────────────────────────────────────────────────────────────────
+  // ## drawing #############################################################
   function arrow(x0, y0, x1, y1, head) {
     var ang = Math.atan2(y1 - y0, x1 - x0);
     ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1);
@@ -146,7 +148,7 @@
     var stage = !run ? 0 : tau < T_IMPLANT ? 0 : tau < T_RELAX ? 1 : tau < T_FIELD ? 2 : 3;
     var sans = css("--sans") || "sans-serif";
 
-    // ── left panel: lattice ──
+    // ## left panel: lattice #############################################################
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, Wl, Hl); ctx.clip();
     if (pot) { ctx.imageSmoothingEnabled = true; ctx.drawImage(pot, 0, 0, Wl, Hl); }
     var i0 = Math.floor(U0) - 1, i1 = Math.ceil(U0 + Wl / a) + 1, j0 = Math.floor(V0) - 1, j1 = Math.ceil(V0 + Hl / a) + 1;
@@ -220,7 +222,7 @@
     for (var s = 0; s < 4; s++) { ctx.fillStyle = s === stage && run ? colors.fg : colors.faint; ctx.fillText(names[s], lx, 16); lx += ctx.measureText(names[s]).width + 14; }
     if (!userClicked) { ctx.fillStyle = colors.faint; ctx.textAlign = "left"; ctx.fillText("Click the lattice to implant a muon", 8, Hl - 8); }
 
-    // ── right panel: signal ──
+    // ## right panel: signal #############################################################
     var px = stacked ? 40 : Wl + 40, pw = W - px - 12, py = stacked ? Hl + 24 : 30, ph = H - py - 62;
     var mid = py + ph / 2;
     ctx.strokeStyle = colors.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, mid); ctx.lineTo(px + pw, mid); ctx.moveTo(px, py); ctx.lineTo(px, py + ph); ctx.stroke();

@@ -3,19 +3,38 @@ layout: default
 title: About
 ---
 <canvas class="sky" aria-hidden="true"></canvas>
+<!--
+<canvas class="sky" aria-hidden="true"></canvas>
 <script src="{{ '/assets/js/sky.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/discovery.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/materials.js' | relative_url }}" defer></script>
+-->
+<script src="{{ '/assets/js/slit_gemini.js' | relative_url }}" defer></script>
+
 <section class="intro">
   {%- if site.portrait and site.portrait != "" %}
   <img class="portrait" src="{{ site.portrait | relative_url }}" alt="{{ site.author.name }}" width="96" height="96">
   {%- endif %}
   <p class="lede">Using muons and first-principles simulations to understand quantum materials.</p>
+  <!--
   <p>
     I am a computational materials scientist specialising in muon-spin spectroscopy (μSR), electronic structure
     calculations and atomistic simulations. I combine density functional theory, high-performance computing and
-    local-probe experiments to study magnetic, superconducting and strongly correlated materials. More on the
-    <a href="{{ '/research/' | relative_url }}">research</a> and <a href="{{ '/software/' | relative_url }}">software</a> pages;
-    notes on the technique live in the <a href="{{ '/journal/' | relative_url }}">journal</a>.
+    local-probe experiments to study magnetic, superconducting and strongly correlated materials.
   </p>
+  -->
+  <p>
+    My work involves the use of muon spectroscopy (μSR), supported by first-principles simulations.
+  </p>
+  <p>
+    More on the <a href="{{ '/research/' | relative_url }}">research</a> and 
+    <a href="{{ '/software/' | relative_url }}">software</a> pages;
+    notes on the technique and other in <a href="{{ '/journal/' | relative_url }}">journal</a> section.
+  </p>
+
+  <!--
+  <h2 class="label">Contacts</h2>
+  -->
   <ul class="inline-links">
     {%- for l in site.links %}
     <li><a href="{{ l.url }}">{{ l.title }}</a></li>
@@ -42,6 +61,54 @@ title: About
   </ul>
 </section>
 {%- endif %}
+
+
+{%- if site.data.experience %}
+<section>
+  <h2 class="label">Experience</h2>
+  <ul class="rows compact">
+    {%- for exp in site.data.experience %}
+    <li class="row">
+      <span class="when">{{ exp.when }}</span>
+      <span>{{ exp.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+
+<!--
+{%- assign edu = site.data.cv.sections | where: "title", "Education" | first %}
+{%- if edu and edu.items %}
+<section>
+  <h2 class="label">Education</h2>
+  <ul class="rows">
+    {%- for e in edu.items %}
+    <li class="row">
+      <span class="when">{{ e.when }}</span>
+      <span><strong>{{ e.what }}</strong>{% if e.where %}, {{ e.where }}{% endif %}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+-->
+
+{%- if site.data.education %}
+<section>
+  <h2 class="label">Education</h2>
+  <ul class="rows compact">
+    {%- for e in site.data.education %}
+    <li class="row">
+      <span class="when">{{ e.when }}</span>
+      <span>{{ e.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
 
 {%- if site.posts.size > 0 %}
 <section>

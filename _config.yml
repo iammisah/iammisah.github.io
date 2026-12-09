@@ -1,8 +1,8 @@
-# ─────────────────────────────────────────────────────────────
+# #############################################################
 #  Site settings — edit these first
-# ─────────────────────────────────────────────────────────────
+# #############################################################
 title: Muhammad Maikudi ISAH
-subtitle: Computational Materials Scientist   # shown in grey under the name in the header
+subtitle: Experimental & Computational Materials Scientist   # shown in grey under the name in the header
 tagline: Computational materials scientist — muon-spin spectroscopy, DFT and quantum materials.
 description: >-
   Muhammad Maikudi Isah — computational materials scientist working on muon-spin
@@ -20,6 +20,22 @@ author:
 
 # Optional square portrait shown on the About page. Leave empty for none.
 portrait: /assets/img/portrait.jpg
+
+# Animated background on the About page. One of:
+#   discovery : materials-discovery loop (candidates, graph, active learning), with legend
+#   slit      : the double-slit experiment, one particle at a time, with Bayesian inference
+#   sky       : 3-D universe with a gravitational lens (the original template background)
+background: slit_gemini
+
+# Motion in the About background: `auto` follows the visitor's system setting ("reduce motion" freezes it
+# and shows a still picture); `always` animates regardless. Leave on `auto` unless you are testing.
+motion: auto
+
+# Text on the About background (legend, live readout, family names): `on` or `off`.
+background_labels: off
+
+# Pause / Play and Reset buttons on the slit background: `on` or `off`.
+background_controls: on
 
 # Links under the bio on the About page.
 links:
@@ -43,9 +59,9 @@ links:
     url: "mailto:muhammadmaikudi.isah@gmail.com"
 
 
-# ─────────────────────────────────────────────────────────────
+# #############################################################
 #  Build settings — normally no need to touch
-# ─────────────────────────────────────────────────────────────
+# #############################################################
 permalink: /journal/:year/:title/
 markdown: kramdown
 kramdown:

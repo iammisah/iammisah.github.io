@@ -1,0 +1,9 @@
+# Education items shown on the About page (newest first). Markdown allowed.
+- when: 2019 — 2022
+  text: "**PhD in Physics**, [Università di Parma](https://corsi.unipr.it/en/phd-fis/dottori-di-ricerca), Italy."
+- when: 2017 — 2018
+  text: "**Postgraduate Diploma in Condensed Matter Physics**, [The Abdus Salam International Centre for Theoretical Physics (ICTP)](https://ictp.it), Trieste, Italy."
+- when: 2016 — 2017
+  text: "**Masters in Theoretical and Applied Physics**, [African University of Science and Technology (AUST)](https://aust.edu.ng), Abuja, Nigeria."
+- when: 2012 — 2016
+  text: "**Bachelor in Physics**, [Bayero University Kano (BUK)](https://buk.edu.ng), Kano, Nigeria."

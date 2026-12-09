@@ -37,7 +37,7 @@
   function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function gauss(r) { return Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(6.2831853 * r()); }
 
-  // ── Colour science ──────────────────────────────────────────────
+  // ## Colour science #############################################################
   // CIE 1931 colour-matching functions, multi-lobe fit of Wyman, Sloan & Shirley (2013).
   function g(l, mu, s1, s2) { var t = (l - mu) / (l < mu ? s1 : s2); return Math.exp(-0.5 * t * t); }
   function cmf(l) {
@@ -76,7 +76,7 @@
   }
   function fbm(n, x, y) { var s = 0, a = 0.5; for (var o = 0; o < 5; o++) { s += a * n(x, y); x *= 2.03; y *= 2.03; a *= 0.5; } return s; }
 
-  // ── Building the point cloud ────────────────────────────────────
+  // ## Building the point cloud #############################################################
   // attributes per point: position (or R, φ₀, z for disc stars), kind (−1 static,
   // k ≥ 0 disc of galaxy k), flux, colour; each point is emitted three times,
   // once per possible lensed image (root index 0, 1, 2).
@@ -186,7 +186,7 @@
     }
   }
 
-  // ── WebGL ───────────────────────────────────────────────────────
+  // ## WebGL #############################################################
   var VS = [
     "precision highp float;",
     "attribute vec3 a_pos; attribute float a_kind; attribute float a_flux; attribute vec3 a_col; attribute float a_root;",
@@ -276,7 +276,7 @@
     gl.uniform3fv(loc.u_gc, gc); gl.uniform3fv(loc.u_gu, gu); gl.uniform3fv(loc.u_gv, gv); gl.uniform3fv(loc.u_gn, gn); gl.uniform2fv(loc.u_gw, gw);
   }
 
-  // ── Camera ──────────────────────────────────────────────────────
+  // ## Camera #############################################################
   function perspective() {
     var f = 1 / Math.tan(FOV / 2), a = W / H, nr = 1, fr = 10000;
     return [f / a, 0, 0, 0, 0, f, 0, 0, 0, 0, (fr + nr) / (nr - fr), -1, 0, 0, 2 * fr * nr / (nr - fr), 0];
@@ -291,7 +291,7 @@
     return [r00, r10, r20, 0, r01, r11, r21, 0, r02, r12, r22, 0, tx, ty, tz, 1];
   }
 
-  // ── Frame ───────────────────────────────────────────────────────
+  // ## Frame #############################################################
   function theme() {
     dark = getComputedStyle(document.documentElement).colorScheme === "dark";
     var f = getComputedStyle(document.documentElement).getPropertyValue("--fg").trim().replace("#", "");
