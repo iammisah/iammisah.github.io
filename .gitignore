@@ -25,4 +25,4 @@ vendor/
 .DS_Store
 
 # Ignore original zip file
-iammisah.github.zip
+*.zip
