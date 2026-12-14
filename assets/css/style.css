@@ -119,7 +119,7 @@ main { min-height: 60vh; }
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   margin-bottom: 8px;
 }
-.page-head h1, .journal-head h1 {
+.page-head h1, .blog-head h1 {
   font-family: var(--serif); font-size: 2.1rem; line-height: 1.15; letter-spacing: -0.01em;
 }
 .label {
@@ -147,7 +147,7 @@ main { min-height: 60vh; }
 .chip-dl { display: inline-flex; align-items: center; gap: 6px; }
 .chip-dl svg { flex: none; }
 
-/* Year-in-the-gutter rows (News, CV, journal list) */
+/* Year-in-the-gutter rows (News, CV, Blog list) */
 .rows .row {
   display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.25rem;
   padding: 7px 0;
@@ -181,21 +181,21 @@ main { min-height: 60vh; }
 .cv-section .compact .what { font-weight: 400; }
 
 /* ─────────────────────────────────────────────────────────────
-   Papers
+   Publications
    ───────────────────────────────────────────────────────────── */
-.papers { counter-reset: none; }
-.paper { padding: 16px 0 18px; border-top: 1px solid var(--rule); }
-.paper:first-child { border-top: 0; padding-top: 4px; }
-.paper p { margin: 0; }
-.paper-title { font-weight: 500; line-height: 1.45; }
-.paper-title a { text-decoration-color: var(--rule); }
-.paper-authors { color: var(--muted); font-size: .9rem; margin-top: 3px !important; }
-.paper-authors b { color: var(--fg); font-weight: 500; }
-.paper-venue { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 1rem; }
-.paper-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.paper-links:empty { display: none; }
-.paper-links .chip[aria-expanded="true"] { color: var(--fg); border-color: var(--faint); }
-.paper-abstract { color: var(--muted); font-size: .9rem; margin-top: 10px !important; }
+.publications { counter-reset: none; }
+.publication { padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+.publication:first-child { border-top: 0; padding-top: 4px; }
+.publication p { margin: 0; }
+.publication-title { font-weight: 500; line-height: 1.45; }
+.publication-title a { text-decoration-color: var(--rule); }
+.publication-authors { color: var(--muted); font-size: .9rem; margin-top: 3px !important; }
+.publication-authors b { color: var(--fg); font-weight: 500; }
+.publication-venue { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 1rem; }
+.publication-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.publication-links:empty { display: none; }
+.publication-links .chip[aria-expanded="true"] { color: var(--fg); border-color: var(--faint); }
+.publication-abstract { color: var(--muted); font-size: .9rem; margin-top: 10px !important; }
 .bibtex {
   margin: 10px 0 0; padding: 12px 14px; overflow-x: auto;
   background: var(--tint); border-radius: 6px;
@@ -203,13 +203,13 @@ main { min-height: 60vh; }
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Journal index
+   Blog index
    ───────────────────────────────────────────────────────────── */
-.journal-head {
+.blog-head {
   display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
   padding-bottom: 20px; margin-bottom: 40px; border-bottom: 1px solid var(--rule);
 }
-.journal-head .dek { margin: 6px 0 0; }
+.blog-head .dek { margin: 6px 0 0; }
 .filters { display: flex; gap: 1.1rem; font-size: .875rem; }
 .filters button { color: var(--faint); padding-bottom: 2px; border-bottom: 1px solid transparent; }
 .filters button:hover { color: var(--fg); }
@@ -236,7 +236,7 @@ main { min-height: 60vh; }
 .empty { color: var(--muted); }
 
 /* ─────────────────────────────────────────────────────────────
-   Journal entry
+   Blog entry
    ───────────────────────────────────────────────────────────── */
 .post-head { margin-bottom: 40px; }
 .post-head h1 {
@@ -363,7 +363,7 @@ figcaption {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   Journal globe and Papers lattice
+   Blog globe and Publications lattice
    ───────────────────────────────────────────────────────────── */
 .globe { position: relative; margin: 8px 0 56px; }
 .globe canvas { display: block; width: 100%; height: clamp(300px, 46vw, 470px); touch-action: pan-y; cursor: grab;
