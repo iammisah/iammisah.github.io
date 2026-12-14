@@ -1,16 +1,16 @@
 # Personal site — Jekyll on GitHub Pages
 
 Personal site for Muhammad Maikudi ISAH: **About**, **Research**, **Publications**, **Software**, **CV** and a
-**Blog**. Built from the same minimal template as [ngrlcu.github.io](https://github.com/ngrlcu/ngrlcu.github.io/tree/master). 
+**Blog**. Built from the same minimal template as [(Luca Nigro) ngrlcu.github.io](https://github.com/ngrlcu/ngrlcu.github.io/tree/master). 
 GitHub builds it every time you push; there is no build step on your side.
 
 ## Publish it
 
-1. Create a public GitHub repository named **`iammisah.github.io`** (the name must match your username).
-2. Upload the contents of this folder to it, or `git init && git add . && git commit -m "site" && git push`.
-3. In the repo: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, branch `main`,
+1. Create a public GitHub repo named **`<your-username>.github.io`** (must match your GitHub username, e.g. **`iammisah.github.io`**).
+2. Upload the contents of this folder to it, or use `GIT commands`; `git init && git add . && git commit -m "First commit" && git push` .
+3. Go to repo **Settings → Pages → Build and deployment**, set **Source** to **Deploy from a branch** , branch `main`,
    folder `/ (root)`. Save.
-4. After a minute the site is live at `https://iammisah.github.io`.
+4. After ~1 minute the site is live at **`https://<your-username>.github.io`** (e.g. `https://iammisah.github.io`).
 
 ## What to edit
 
