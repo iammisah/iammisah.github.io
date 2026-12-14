@@ -4,10 +4,20 @@ title: Publications
 permalink: /publications/
 ---
 
+<!--
 <header class="page-head">
   <h1>Journal Articles</h1>
-  {%- assign scholar = site.links | where: "title", "Google Scholar" | fssirst %}
+  {%- assign scholar = site.links | where: "title", "Google Scholar" | first %}
   {%- if scholar %}<a class="chip" href="{{ scholar.url }}">Google Scholar</a>{% endif %}
+</header>
+-->
+
+<header class="page-head">
+  <h1>Journal Articles</h1>
+  {%- assign scholar = site.links | where: "title", "Google Scholar" | first -%}
+  {%- if scholar and scholar.url -%}
+    <a class="chip" href="{{ scholar.url }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+  {%- endif -%}
 </header>
 
 <!-- Interactive μSR muon spin precession figure -->

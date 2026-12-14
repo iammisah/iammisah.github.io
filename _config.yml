@@ -39,8 +39,10 @@ background_controls: on
 
 # Links under the bio on the About page.
 links:
+ # - title: Google Scholar   # OLD
+ #   url: "https://scholar.google.com/citations?user=5yncuH8AAAAJ"  # OLD
   - title: Google Scholar
-    url: "https://scholar.google.com/citations?user=5yncuH8AAAAJ"
+    url: "https://scholar.google.com/citations?user=Sbx2HekAAAAJ&hl"
   - title: arXiv
     url: "https://arxiv.org/search/?searchtype=author&query=Isah%2C+M+M"
   - title: ORCID
