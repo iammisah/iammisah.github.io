@@ -1,8 +1,8 @@
 # Personal site — Jekyll on GitHub Pages
 
-Personal site for Muhammad Maikudi Isah: **About**, **Research**, **Publications**, **Software**, **CV** and a
-**Blog**. Built from the same minimal template as ngrlcu.github.io. GitHub builds it every time you push;
-there is no build step on your side.
+Personal site for Muhammad Maikudi ISAH: **About**, **Research**, **Publications**, **Software**, **CV** and a
+**Blog**. Built from the same minimal template as [ngrlcu.github.io](https://github.com/ngrlcu/ngrlcu.github.io/tree/master). 
+GitHub builds it every time you push; there is no build step on your side.
 
 ## Publish it
 
@@ -36,6 +36,7 @@ title: Title of the entry
 dek: One-line standfirst shown under the title and on the index.
 category: notes
 cover: /assets/img/blog/name/cover.jpg   # optional
+published: true                          # optional, true or false
 ---
 
 Your text in Markdown.
