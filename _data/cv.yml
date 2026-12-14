@@ -12,7 +12,9 @@ sections:
     items:
       - when: 2022 — 2025
         what: Post-doctoral fellow
-        where: Department of Physics and Astronomy (DIFA), Università di Bologna
+        where: '<a href="https://site.unibo.it/quantum-materials-physics/en/formerstudents">
+         Department of Physics and Astronomy (DIFA), Università di Bologna</a>, Bologna, Italy'
+        #where: Department of Physics and Astronomy (DIFA), Università di Bologna, Bologna, Italy
         note: |
           <strong>Project title:</strong> "<em>Probing novel quantum materials with strong spin-orbit coupling by using 
           nuclei and muons as local probes</em>".
@@ -55,13 +57,16 @@ sections:
     items:
       - when: 2019 — 2022
         what: PhD in Physics
-        where: Università di Parma
+        where: '<a href="https://corsi.unipr.it/en/phd-fis/dottori-di-ricerca">Università di Parma</a>, Parma, Italy'
+        #where: Università di Parma, Parma, Italy
         note: >-
           <strong>Thesis:</strong> "*Muon sites and couplings in magnetic and superconducting materials: towards high-throughput
           modelling*", <strong>supervised by</strong> Prof. Dr. Roberto De Renzi and Dr. Ifeanyi John Onuorah.
       - when: 2017 — 2018
         what: Postgraduate Diploma, Condensed Matter Physics
-        where: The Abdus Salam International Centre for Theoretical Physics (ICTP), Trieste
+        where: '<a href="https://ictp.it">The Abdus Salam International Centre for Theoretical 
+          Physics (ICTP)</a>, Trieste, Italy'
+        #where: The Abdus Salam International Centre for Theoretical Physics (ICTP), Trieste, Italy
         note: |
           <strong>Thesis:</strong> "*Understanding force-charge correlations in bulk water*", <strong>supervised by</strong> 
           Prof. Ali Hassanali, Prof. Alessandro Laio and Dr. Emiliano Poli. <br>
@@ -69,7 +74,8 @@ sections:
           <!-- One-year pre-PhD programme: 12 courses and a 3-month research project. -->
       - when: 2016 — 2017
         what: MSc in Theoretical and Applied Physics
-        where: African University of Science and Technology (AUST), Abuja
+        where: '<a href="https://aust.edu.ng">African University of Science and Technology (AUST)</a>, Abuja, Nigeria'
+        #where: African University of Science and Technology (AUST), Abuja, Nigeria
         note: >-
           <strong>Thesis:</strong> "*Tight-binding descriptions of graphene and its derivatives*", <strong>supervised by</strong> 
           Dr. Emine Kucukbenli. <br>
@@ -77,7 +83,8 @@ sections:
           project.</small>
       - when: 2012 — 2016
         what: BSc in Physics
-        where: Bayero University Kano
+        where: '<a href="https://buk.edu.ng">Bayero University Kano (BUK)</a>, Kano, Nigeria'
+        #where: Bayero University Kano (BUK), Kano, Nigeria
         note: >-
           <strong>Thesis:</strong> "*Numerical simulation of the radioactive decay law of Uranium-238 using MATLAB*", 
           <strong>supervised by</strong> Prof. Abdulkadir Muhammad Nura.
