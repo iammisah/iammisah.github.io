@@ -16,7 +16,7 @@ baseurl: ""
 
 author:
   name: Muhammad Maikudi ISAH
-  short: M. M. ISAH        # bolded automatically in author lists on the Papers page
+  short: M. M. ISAH        # bolded automatically in author lists on the Publications page
 
 # Optional square portrait shown on the About page. Leave empty for none.
 portrait: /assets/img/portrait.jpg
@@ -62,7 +62,7 @@ links:
 # #############################################################
 #  Build settings — normally no need to touch
 # #############################################################
-permalink: /journal/:year/:title/
+permalink: /blog/:year/:title/
 markdown: kramdown
 kramdown:
   input: GFM
@@ -71,7 +71,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
 feed:
-  path: journal/feed.xml
+  path: blog/feed.xml
 exclude:
   - README.md
   - Gemfile

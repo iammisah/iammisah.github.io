@@ -1,8 +1,45 @@
 {%- comment -%}
-  One photo with an optional caption.
-  {% include figure.html src="/assets/img/…/photo.jpg" caption="Words." size="wide" %}
-  size: (empty) = text width · "wide" = breaks out of the text column · "full" = edge to edge
+  Responsive figure with optional caption and LaTeX-style width ratio.
+  Usage:
+    {% include figure.html src="/assets/img/..." caption="Text." %}
+    {% include figure.html src="/assets/img/..." caption="Text." size="wide" %}
+    {% include figure.html src="/assets/img/..." caption="Text." ratio="0.6" class="caption-center" %}
+  Parameters:
+    size:    (empty) = prose column · "wide" = breakout · "full" = edge-to-edge
+    ratio:   0.2 to 1.0 (fraction of prose column width, e.g., "0.5" = 50%)
+    class:   optional extra classes (e.g., "caption-center", "tall")
+    alt:     optional accessible alt text (defaults to stripped caption)
 {%- endcomment -%}
-{%- assign src = include.src | relative_url -%}{%- assign stem = src | remove: ".jpg" -%}
-{%- if include.size == "full" -%}{%- assign sz = "100vw" -%}{%- elsif include.size == "wide" -%}{%- assign sz = "(max-width: 1120px) 100vw, 1080px" -%}{%- else -%}{%- assign sz = "(max-width: 680px) 100vw, 640px" -%}{%- endif -%}
-<figure class="figure {{ include.size }}">{% if page.avif %}<picture><source type="image/avif" srcset="{{ stem }}-600.avif 600w, {{ stem }}-1000.avif 1000w, {{ stem }}.avif {{ page.full_w | default: 1600 }}w" sizes="{{ sz }}">{% endif %}<img src="{{ src }}" alt="{{ include.alt | default: include.caption | strip_html }}" loading="lazy" decoding="async">{% if page.avif %}</picture>{% endif %}{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>
+
+{%- assign src = include.src | relative_url -%}
+{%- assign ext = src | split: "." | last | prepend: "." -%}
+{%- assign stem = src | remove: ext -%}
+
+{%- if include.size == "full" -%}
+  {%- assign sz = "100vw" -%}
+{%- elsif include.size == "wide" -%}
+  {%- assign sz = "(max-width: 1120px) 100vw, 1080px" -%}
+{%- else -%}
+  {%- assign sz = "(max-width: 820px) 100vw, 780px" -%}
+{%- endif -%}
+
+{%- assign r = include.ratio | plus: 0 -%}
+{%- capture fig_style -%}
+  {%- if include.ratio and r >= 0.2 and r <= 1.0 -%}
+    --fig-w: {{ r | times: 100 }}%;
+  {%- endif -%}
+{%- endcapture -%}
+
+<figure class="figure{% if include.size %} {{ include.size }}{% endif %}{% if include.ratio %} has-ratio{% endif %}{% if include.class %} {{ include.class }}{% endif %}"{% if fig_style != "" %} style="{{ fig_style | strip }}"{% endif %}>
+  {%- if page.avif -%}
+  <picture>
+    <source type="image/avif" srcset="{{ stem }}-600.avif 600w, {{ stem }}-1000.avif 1000w, {{ stem }}.avif {{ page.full_w | default: 1600 }}w" sizes="{{ sz }}">
+  {%- endif -%}
+    <img src="{{ src }}" alt="{{ include.alt | default: include.caption | strip_html | escape }}" loading="lazy" decoding="async">
+  {%- if page.avif -%}
+  </picture>
+  {%- endif -%}
+  {%- if include.caption -%}
+    <figcaption>{{ include.caption }}</figcaption>
+  {%- endif -%}
+</figure>

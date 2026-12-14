@@ -27,9 +27,12 @@ title: About
     My work involves the use of muon spectroscopy (μSR), supported by first-principles simulations.
   </p>
   <p>
-    More on the <a href="{{ '/research/' | relative_url }}">research</a> and 
+    More on the 
+    <a href="{{ '/research/' | relative_url }}">research</a>, 
+    <a href="{{ '/publications/' | relative_url }}">publications</a>, 
+    and 
     <a href="{{ '/software/' | relative_url }}">software</a> pages;
-    notes on the technique and other in <a href="{{ '/journal/' | relative_url }}">journal</a> section.
+    notes on the technique and other in <a href="{{ '/blog/' | relative_url }}">blog</a> section.
   </p>
 
   <!--
@@ -112,7 +115,7 @@ title: About
 
 {%- if site.posts.size > 0 %}
 <section>
-  <h2 class="label">From the journal <a class="label-link" href="{{ '/journal/' | relative_url }}">All entries →</a></h2>
+  <h2 class="label">From the blog <a class="label-link" href="{{ '/blog/' | relative_url }}">All entries →</a></h2>
   <ul class="rows">
     {%- for post in site.posts limit: 3 %}
     <li class="row"><span class="when">{{ post.date | date: "%b %Y" }}</span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>

@@ -1,7 +1,7 @@
 # Personal site — Jekyll on GitHub Pages
 
-Personal site for Muhammad Maikudi Isah: **About**, **Research**, **Papers**, **Software**, **CV** and a
-**Journal**. Built from the same minimal template as ngrlcu.github.io. GitHub builds it every time you push;
+Personal site for Muhammad Maikudi Isah: **About**, **Research**, **Publications**, **Software**, **CV** and a
+**Blog**. Built from the same minimal template as ngrlcu.github.io. GitHub builds it every time you push;
 there is no build step on your side.
 
 ## Publish it
@@ -22,11 +22,11 @@ there is no build step on your side.
 | Research page | `research.html` |
 | Software page | `software.html` |
 | CV (and the PDF at `assets/files/CV_Muhammad_Maikudi_ISAH.pdf`) | `_data/cv.yml` |
-| Papers | `_data/papers.yml` |
+| Publications | `_data/publications.yml` |
 | Navigation | `_data/navigation.yml` |
 | Colours, fonts, spacing | `assets/css/style.css` (tokens at the top) |
 
-## Writing a journal entry
+## Writing a Blog entry
 
 Create `_posts/YYYY-MM-DD-short-name.md`:
 
@@ -35,7 +35,7 @@ Create `_posts/YYYY-MM-DD-short-name.md`:
 title: Title of the entry
 dek: One-line standfirst shown under the title and on the index.
 category: notes
-cover: /assets/img/journal/name/cover.jpg   # optional
+cover: /assets/img/blog/name/cover.jpg   # optional
 ---
 
 Your text in Markdown.

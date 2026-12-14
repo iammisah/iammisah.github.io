@@ -248,7 +248,8 @@ main { min-height: 60vh; }
 .cover img { width: 100%; max-height: 78vh; object-fit: cover; }
 
 .prose { font-family: var(--serif); font-size: 1.2rem; line-height: 1.62; }
-.prose p { margin: 0 0 1.1em; }
+.prose p { margin: 0 0 1.1em; text-align: justify; hyphens: auto; }
+.prose li { text-align: justify; hyphens: auto; }
 .prose h2 { font-family: var(--serif); font-size: 1.55rem; line-height: 1.25; margin: 1.8em 0 .6em; }
 .prose h3 { font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin: 2em 0 .6em; }
 .prose ul, .prose ol { padding-left: 1.2em; margin: 0 0 1.1em; }
@@ -265,15 +266,52 @@ main { min-height: 60vh; }
 .prose > p:first-child::first-letter {
   float: left; font-size: 3.6em; line-height: .85; padding: .06em .08em 0 0; font-weight: 400;
 }
+.post .measure,
+.post-head,
+.prose {
+  max-width: 880px;
+}
 
-/* Figures: text width by default, .wide and .full break out of the column */
+/* Figures: prose width by default; ratio, tall, .wide, and .full stay controlled */
 .figure, .gallery { margin: 2.2em 0; }
-.prose .wide { width: min(var(--wide), 100vw - var(--sbw, 0px) - 2 * var(--gutter)); margin-left: 50%; transform: translateX(-50%); }
-.prose .full { width: calc(100vw - var(--sbw, 0px)); margin-left: 50%; transform: translateX(-50%); }
-.prose img { width: 100%; }
+
+.prose .figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* LaTeX-style fraction of prose column (set via ratio="0.5", etc.) */
+.prose .figure.has-ratio {
+  width: var(--fig-w, 100%);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Optional height cap for unusually tall vertical plots (class="tall") */
+.prose .figure.tall img {
+  width: auto;
+  max-width: 100%;
+  max-height: 520px;
+}
+
+/* Breakout sizes */
+.prose .wide {
+  width: min(var(--wide), 100vw - var(--sbw, 0px) - 2 * var(--gutter));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+.prose .full {
+  width: calc(100vw - var(--sbw, 0px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
 figcaption {
   margin-top: 10px; font-family: var(--sans); font-size: .8rem; line-height: 1.5; color: var(--muted);
 }
+.figure.caption-center figcaption { text-align: center; }
 .prose .wide figcaption, .prose .full figcaption { max-width: var(--narrow); margin-left: auto; margin-right: auto; }
 .prose .full figcaption { padding: 0 var(--gutter); }
 .gallery-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 8px; align-items: start; }
@@ -306,6 +344,7 @@ figcaption {
   .card img { aspect-ratio: 3 / 2; }
   .feature h2 { font-size: 1.75rem; }
   .prose { font-size: 1.12rem; }
+  .prose .figure.has-ratio { width: 100%; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery.natural .gallery-grid { gap: 4px; }
   .post-nav { grid-template-columns: 1fr; }
