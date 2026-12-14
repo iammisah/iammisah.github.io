@@ -86,7 +86,7 @@ sections:
     items:
       - when: 2020
         what: ISMS Young Scientist Best Poster Award
-        where: µSR2020, Parma
+        where: µSR2020, Parma, Italy
         note: For a high-throughput DFT framework for muon-site calculations.
       - when: 2019
         what: Italian Ministry of Education PhD scholarship
@@ -95,7 +95,7 @@ sections:
         where: Italy
       - when: 2017
         what: Best Master's Graduate Award
-        where: AUST, Abuja
+        where: AUST, Abuja, Nigeria
       - when: 2016
         what: Full scholarship for Master's studies
       - when: 2016
@@ -110,26 +110,26 @@ sections:
     items:
       - when: Jul 2025
         what: μSR evidence of a marked exchange-interaction effect on the local spin dynamics of Tb-based molecular nanomagnets
-        where: FisMat2025, Venice — oral
+        where: FisMat2025, Venice, Italy — oral
         note: "[Event page](https://eventi.cnism.it/fismat2025/submission/view/14274498961132243192.html)"
       - when: Jun 2024
         what: International Conference on Magnetism (ICM2024)
-        where: Bologna — oral
+        where: Bologna, Italy — oral
         note: "[Event page](https://www.icm2024.org/)"
       - when: Feb 2024
         what: Anomalous cascade of transitions in Sr₂ZnReO₆ with strong spin-orbit coupling
-        where: MAGNET2024, Milan — poster
+        where: MAGNET2024, Milan, Italy — poster
         note: "[Event page](https://www.aimagn.org/2025/09/16/magnet-2024/)"
       - when: Feb 2024
         what: Anomalous spin dynamics of Tb-based molecular nanomagnets
-        where: MAGNET2024, Milan — poster
+        where: MAGNET2024, Milan, Italy — poster
       - when: Aug 2022
         what: Calculating muon sites and couplings from a high-throughput modelling perspective
-        where: 15th International Conference on Muon Spin Rotation, Parma — poster and oral
+        where: 15th International Conference on Muon Spin Rotation, Parma, Italy — poster and oral
         note: "[Event page](https://indico.stfc.ac.uk/event/53/)"
       - when: Feb 2021
         what: High-throughput muon site modelling
-        where: 7th Italian Conference on Magnetism, Florence (remote) — oral
+        where: 7th Italian Conference on Magnetism, Florence, Italy (remote) — oral
         note: "[Event page](http://www.iccom.cnr.it/magnet2021/index.html)"
       - when: Sep 2020
         what: High-throughput characterization of muon sites
@@ -137,23 +137,23 @@ sections:
         note: "[Event page](https://muon-spectroscopy-computational-project.github.io/funding.html)"
       - when: Feb 2020
         what: Predicting muon embedding sites and fields in selected magnetic material
-        where: 5th Italian School on Magnetism, Rome — poster
+        where: 5th Italian School on Magnetism, Rome, Italy — poster
         note: "[Event page](https://www.aimagn.org/2020/12/07/roma-2020-5th-edition/)"
 
   - title: Schools
     items:
       - when: Sep 2019
         what: Autumn School on Correlated Electrons — Many-Body Methods for Real Materials
-        where: Forschungszentrum Jülich
+        where: Forschungszentrum Jülich, Germany
       - when: Sep 2019
         what: Advanced School on Neutrons and Muons for Magnetism
-        where: Ispra (Varese)
+        where: Ispra (Varese), Italy
       - when: Jul 2019
         what: International Advanced School in Muon Spectroscopy
-        where: ISIS, Didcot
+        where: ISIS, Didcot, UK
       - when: Feb 2019
         what: 15th Advanced School on Parallel Computing
-        where: CINECA, Bologna
+        where: CINECA, Bologna, Italy
 
   - title: Computational grants
     items:
