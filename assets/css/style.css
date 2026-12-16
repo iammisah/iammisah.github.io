@@ -433,6 +433,11 @@ figcaption {
   .slit-controls.is-compact:hover .slit-btns { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 760px) { .slit-controls { left: auto; right: 12px; bottom: 12px; align-items: flex-end; } }
+/* wide screens: the controls sit under the source (script sets --sx, --sy, --sw) */
+.slit-controls.is-anchored { left: var(--sx); top: var(--sy); right: auto; bottom: auto; align-items: flex-start; }
+.slit-controls.is-anchored .slit-note { order: 2; max-width: var(--sw, 12rem); }
+.slit-controls.is-anchored:not(.is-compact) .slit-btns { flex-direction: column; align-items: flex-start; }
+@media (hover: hover) { .slit-controls.is-anchored.is-compact:hover .slit-btns { flex-direction: column; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .slit-controls { transition: none; } }
 @media print { .slit-controls { display: none; } }
 

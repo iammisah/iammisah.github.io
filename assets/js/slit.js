@@ -24,7 +24,8 @@
 
   var W = 0, H = 0, dpr = 1, dark = false, C = {}, sans = "sans-serif", side = 0;
   var LAM = 14, K = 2 * Math.PI / LAM, NB = 70, NY = 200, SV = [0, 0.25, 0.5, 0.75, 1], NMAX = 2400, MAXDOTS = 4000;
-  var xs, xb, xr, L, yc, Y, barMax, dmin, dmax;
+  var xs, xb, xr, L, yc, Y, barMax, dmin, dmax, FS = 13;
+  function gunLen() { return side >= 150 ? Math.max(0, Math.min(34, xs - 8)) : 0; }   // length of the electron gun left of the source point; 0 = too narrow to draw it
   var DG = null, ND = 0, Zs = null, Zc = null, logZ = null, lp = null;
   var aim = null, lastMove = -1e9, sDet = 0, obs = 0;
   var run = null, field = null, fieldV = -1, fieldD = -1, fieldAt = 0, _S = 0, _C = 0;
@@ -62,12 +63,13 @@
     side = (W - Math.min(W, 760)) / 2;
     var wide = side >= 150;
     xb = wide ? Math.max(110, Math.min(300, side * 0.84)) : W * 0.14;
-    xs = wide ? Math.max(24, xb - 150) : W * 0.04;
+    xs = wide ? Math.max(32, xb - 150) : W * 0.04;
     var rm = wide ? Math.max(40, Math.min(130, side * 0.42)) : 30;
     xr = W - rm;
     barMax = wide ? Math.max(14, Math.min(100, rm - 16)) : 20;
     L = xr - xb;
     yc = H / 2;
+    FS = Math.round(13 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16);
     Y = H * 0.4;
     dmin = 0.2 * H;
     dmax = 0.44 * H;
@@ -351,16 +353,45 @@
     ctx.lineTo(xr, yc + Y);
     ctx.stroke();
 
-    ctx.fillStyle = rgba(C.accent, 0.9 * g);
-    ctx.beginPath();
-    ctx.arc(xs, yc, 3.2, 0, 6.2832);
-    ctx.fill();
-
-    var ep = (t * 0.6) % 1;
-    ctx.strokeStyle = rgba(C.accent, (1 - ep) * 0.4 * g);
-    ctx.beginPath();
-    ctx.arc(xs, yc, 4 + 14 * ep, 0, 6.2832);
-    ctx.stroke();
+    // source: a small electron gun (a plain dot when the margin is too narrow)
+    var gl = gunLen(), em = 0;
+    for (var eI = 0; eI < r.flights.length; eI++) em = Math.max(em, 1 - (now - r.flights[eI]) / 260);
+    if (gl >= 22) {
+      var gx = xs - gl, bw = gl * 0.62, cx = gx + bw * 0.42;
+      ctx.strokeStyle = rgba(C.ink, 0.5 * g);
+      ctx.lineWidth = 1.2;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.rect(gx, yc - 8, bw, 16);                          // body
+      ctx.moveTo(gx + bw, yc - 8); ctx.lineTo(xs - 3, yc - 3.5);   // funnel to the aperture
+      ctx.moveTo(gx + bw, yc + 8); ctx.lineTo(xs - 3, yc + 3.5);
+      ctx.stroke();
+      var halo = ctx.createRadialGradient(cx, yc, 0, cx, yc, 12);   // glowing cathode
+      halo.addColorStop(0, rgba(C.accent, (0.2 + 0.4 * Math.max(0, em)) * g));
+      halo.addColorStop(1, rgba(C.accent, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath(); ctx.arc(cx, yc, 12, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = rgba(C.accent, 0.9 * g);
+      ctx.beginPath(); ctx.arc(cx, yc, 2, 0, 6.2832); ctx.fill();
+      if (em > 0) {                                          // a ring leaves the aperture with each particle
+        ctx.strokeStyle = rgba(C.accent, em * 0.55 * g);
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(xs, yc, 3 + 10 * (1 - em), -1.2, 1.2); ctx.stroke();
+      }
+      ctx.font = "400 " + FS + "px " + sans;
+      txt("source", Math.max(6, gx), yc + 26, rgba(C.ink, 0.72 * g), "left");
+    } else {
+      ctx.fillStyle = rgba(C.accent, 0.9 * g);
+      ctx.beginPath();
+      ctx.arc(xs, yc, 3.2, 0, 6.2832);
+      ctx.fill();
+      var ep = (t * 0.6) % 1;
+      ctx.strokeStyle = rgba(C.accent, (1 - ep) * 0.4 * g);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(xs, yc, 4 + 14 * ep, 0, 6.2832);
+      ctx.stroke();
+    }
 
     for (var fIdx = 0; fIdx < r.flights.length; fIdx++) {
       var k = Math.max(0, (now - r.flights[fIdx]) / 550);
@@ -378,7 +409,7 @@
       ctx.beginPath();
       ctx.arc(xb, oy, 15, 0, 6.2832);
       ctx.stroke();
-      ctx.font = "600 " + Math.round(13 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16) + "px " + sans;
+      ctx.font = "600 " + FS + "px " + sans;
       txt("detector", xb - 20, oy - 21, rgba(C.accent, Math.max(sDet, 0.85) * (sDet > 0.04 ? 1 : 0)), "right");
     }
 
@@ -504,6 +535,7 @@
     begin(performance.now());
     field = null;
     draw(performance.now());
+    placeBar();
   }
 
   window.slitDemo = {
@@ -575,6 +607,19 @@
       note = bar.querySelector(".slit-note"),
       status = bar.querySelector(".slit-sr");
 
+  // wide screens: park the controls under the source; otherwise they stay in the corner
+  function placeBar() {
+    if (!bar) return;
+    var gl = gunLen(), ok = gl >= 22 && H >= 560;
+    bar.classList.toggle("is-anchored", ok);
+    if (ok) {
+      var left = Math.max(16, xs - gl);
+      bar.style.setProperty("--sx", Math.round(left) + "px");
+      bar.style.setProperty("--sy", Math.round(yc + 44) + "px");
+      bar.style.setProperty("--sw", Math.round(Math.max(120, side + 60 - left - 14)) + "px");
+    }
+  }
+
   function scheduleCompact(ms) {
     clearTimeout(compactTimer);
     compactTimer = setTimeout(function () { bar.classList.add("is-compact"); }, ms);
@@ -617,6 +662,7 @@
 
   theme();
   resize();
+  placeBar();
   syncUI();
   wake();
 })();
