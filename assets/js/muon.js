@@ -77,7 +77,7 @@
   }
 
   // ## layout / colours #############################################################
-  var W = 0, H = 0, dpr = 1, stacked = false, Wl = 0, Hl = 0, a = 60, U0 = -0.25, V0 = -0.15;
+  var fs = 13, lh = 17, W = 0, H = 0, dpr = 1, stacked = false, Wl = 0, Hl = 0, a = 60, U0 = -0.25, V0 = -0.15;
   var colors = {}, pot = null, raf = 0, visible = true, last = 0;
   function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
   function rgb(c) {
@@ -105,6 +105,7 @@
   function layout() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = canvas.clientWidth; stacked = W < 560;
+    fs = Math.round(13 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16 * 10) / 10; lh = Math.round(fs * 1.3);
     H = stacked ? 508 : 290; canvas.style.height = H + "px";
     canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     Wl = stacked ? W : Math.round(W * 0.56); Hl = stacked ? 270 : H;
@@ -218,7 +219,7 @@
     ctx.restore();
 
     // stage labels
-    ctx.font = "11px " + sans; ctx.textAlign = "left"; var lx = 8, names = ["1 implant", "2 relax (DFT)", "3 local field", "4 signal"];
+    ctx.font = fs + "px " + sans; ctx.textAlign = "left"; var lx = 8, names = ["1 implant", "2 relax (DFT)", "3 local field", "4 signal"];
     for (var s = 0; s < 4; s++) { ctx.fillStyle = s === stage && run ? colors.fg : colors.faint; ctx.fillText(names[s], lx, 16); lx += ctx.measureText(names[s]).width + 14; }
     if (!userClicked) { ctx.fillStyle = colors.faint; ctx.textAlign = "left"; ctx.fillText("Click the lattice to implant a muon", 8, Hl - 8); }
 
@@ -228,7 +229,9 @@
     ctx.strokeStyle = colors.rule; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, mid); ctx.lineTo(px + pw, mid); ctx.moveTo(px, py); ctx.lineTo(px, py + ph); ctx.stroke();
     ctx.fillStyle = colors.faint; ctx.textAlign = "left"; ctx.fillText("A(t)", px + 4, py + 10);
     ctx.textAlign = "right"; ctx.fillText("t (µs)", px + pw, py + ph + 14);
-    ctx.textAlign = "center"; ctx.fillText("0", px, py + ph + 14); ctx.fillText(String(TMAX), px + pw - 40, py + ph + 14);
+    var tw = ctx.measureText("t (µs)").width;
+    ctx.fillText(String(TMAX), px + pw - tw - 8, py + ph + 14);
+    ctx.textAlign = "center"; ctx.fillText("0", px, py + ph + 14);
     function trace(m, upTo, color, alpha, width) {
       ctx.strokeStyle = color; ctx.globalAlpha = alpha; ctx.lineWidth = width; ctx.beginPath();
       var N = 260, end = Math.floor(N * upTo);
@@ -242,12 +245,12 @@
       var tx = px + pw * prog; ctx.fillStyle = colors.blue; ctx.beginPath(); ctx.arc(tx, mid - signal(run.m, TMAX * prog) * ph / 2 * 0.9, 2.6, 0, 6.2832); ctx.fill();
     }
     // readout
-    ctx.font = "11px " + sans; ctx.textAlign = "left"; ctx.fillStyle = colors.muted;
+    ctx.font = fs + "px " + sans; ctx.textAlign = "left"; ctx.fillStyle = colors.muted;
     var ry = py + ph + 34;
     if (run && tau > T_RELAX) {
       var nm = "site " + SITE_NAMES[run.m.type];
-      if (run.m.kt) { ctx.fillText(nm + " · no static field", px, ry); ctx.fillText("nuclear dipoles only → Kubo–Toyabe", px, ry + 15); }
-      else { ctx.fillText(nm + " · Bμ ≈ " + Math.round(run.m.mT) + " mT", px, ry); ctx.fillText("ν = γμBμ/2π ≈ " + run.m.f.toFixed(1) + " MHz", px, ry + 15); }
+      if (run.m.kt) { ctx.fillText(nm + " · no static field", px, ry); ctx.fillText("nuclear dipoles only → Kubo–Toyabe", px, ry + lh); }
+      else { ctx.fillText(nm + " · Bμ ≈ " + Math.round(run.m.mT) + " mT", px, ry); ctx.fillText("ν = γμBμ/2π ≈ " + run.m.f.toFixed(1) + " MHz", px, ry + lh); }
     } else { ctx.fillText("Signal appears once the muon has settled", px, ry); }
     ctx.textAlign = "left";
   }

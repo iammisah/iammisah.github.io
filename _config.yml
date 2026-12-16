@@ -25,7 +25,7 @@ portrait: /assets/img/portrait.jpg
 #   discovery : materials-discovery loop (candidates, graph, active learning), with legend
 #   slit      : the double-slit experiment, one particle at a time, with Bayesian inference
 #   sky       : 3-D universe with a gravitational lens (the original template background)
-background: slit_gemini
+background: slit
 
 # Motion in the About background: `auto` follows the visitor's system setting ("reduce motion" freezes it
 # and shows a still picture); `always` animates regardless. Leave on `auto` unless you are testing.
